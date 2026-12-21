@@ -1,0 +1,18 @@
+Screenshot conversion record — Z-CVTool
+Host: AIBASE2, Windows x64
+Converter: png2jpg.exe (source X:\Z-KB\_tools\png2jpg\png2jpg.pas, uses Z.MemoryRaster TMRaster.LoadFromFile +
+           SaveToJpegYCbCrFile(dst, 50); compiled with FPC 3.2.2 -Mobjfpc -O2, repository-independent)
+Source: R:\Z-CVTool\demo\Binary\<project>_screen.png from each bench's --selftest run
+Destination: R:\Z-CVTool\demo\screenshots\<project>.jpg quality 50
+
+Result:
+  converted ok : 78 / 78
+  size check   : every PNG and JPG is 1460 x 980 (IHDR / JPEG SOF compared per file); 0 bad
+  PNG total    : 17,407,361 bytes
+  JPG total    : 8,739,807 bytes (min 88,200 / max 166,121 bytes per file)
+  JPG > PNG    : _605_CvTool_Morphology, _606_CvTool_Components, _613_CvTool_Codes (text-dense boards)
+  PNG in demo\screenshots : 0 (only .jpg files are kept in the committed screenshots directory)
+
+Notes:
+  - demo\Binary (including the source PNG files) is a build artifact directory ignored by .gitignore.
+  - The BMP/PNG layout of the screen capture was produced by CvToolDemo.Surface.SaveScreen via the desktop DC.

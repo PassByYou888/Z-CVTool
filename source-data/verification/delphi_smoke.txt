@@ -1,0 +1,27 @@
+Delphi smoke build record — Z-CVTool
+Compiler: Embarcadero Delphi 13 (Studio 37.0), dcc64.exe Win64
+          C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc64.exe
+          RTL: C:\Program Files (x86)\Embarcadero\Studio\37.0\lib\win64\release
+Program: temporary cvsmokedelphi.dpr (254 units: the same 253 units as the FPC smoke plus
+         Z.Delphi.JsonDataObjects.pas), compiled only, never executed.
+Date: 2026-12-21 (Windows x64, AIBASE2)
+
+Command:
+  dcc64.exe -B -Q -M
+            -NS"System;System.Win;Winapi;Data;Data.Win;Vcl"
+            -U"R:\Z-CVTool\src;R:\Z-CVTool\dep\base;R:\Z-CVTool\dep\raster;R:\Z-CVTool\dep\render;<RTL>"
+            -I"R:\Z-CVTool\src;R:\Z-CVTool\dep\base;R:\Z-CVTool\dep\raster;R:\Z-CVTool\dep\render"
+            -N0<out> -E<out> cvsmokedelphi.dpr
+
+Result:
+  exit code  : 0
+  wall time  : 15.3 s (compiler reported 15.14 seconds)
+  lines      : 431,993
+  code       : 7,017,188 bytes
+  data       : 1,104,832 bytes
+  dcu files  : 254
+  excluded   : Z.DrawEngine.LCL.OpenGL.pas (LCL GUI backend; demos are Lazarus-only)
+  delphi-only dependency units compiled on this branch: Z.MD5.pas (links Z.MD5_64.obj),
+      Z.Delphi.JsonDataObjects.pas (Z.Json.pas Delphi branch)
+
+Meaning: all 60 CV units and all non-LCL dependency units compile on Delphi 13 Win64.

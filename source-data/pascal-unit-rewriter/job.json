@@ -1,0 +1,11 @@
+{
+  "schema": "pascal-unit-rewrite/v1",
+  "name": "Z-CVTool release (namespace kept as Z.*)",
+  "description": "Z-CVTool release round: no new namespace prefix was requested, so the upstream Z.MemoryRaster.CVTOOL.* / Z.* unit names are kept unchanged (per SOP rule 6, naming belongs to the human). This is an empty-rule identity task used to record that no rename happened in this round and to verify that PRP leaves the release tree byte-identical.",
+  "source_dir": "R:\\Z-CVTool",
+  "workspace_output": "Z-CVTool.OX2",
+  "model_output": "Z-CVTool_Model.OX2",
+  "units": [],
+  "symbols": [],
+  "custom": []
+}

@@ -1,0 +1,16 @@
+{
+  "command": "build",
+  "status": "ok",
+  "message": "build ok",
+  "spec": "C:\\temp\\zcvtool_work\\prp\\job.json",
+  "workspace_output": "C:\\temp\\zcvtool_work\\prp\\Z-CVTool.OX2",
+  "model_output": "C:\\temp\\zcvtool_work\\prp\\Z-CVTool_Model.OX2",
+  "stats": {
+    "define": 0,
+    "unit": 0,
+    "pattern": 0,
+    "custom": 0
+  },
+  "warnings": [
+  ]
+}

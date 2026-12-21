@@ -1,0 +1,24 @@
+Free Pascal smoke build record — Z-CVTool
+Compiler: FPC 3.2.2, x86_64-win64 (C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe)
+Program: temporary cvsmoke.pas with a uses clause naming every CV unit (src/*.pas) and every dep unit
+         except Z.DrawEngine.LCL.OpenGL.pas (LCL GUI backend).
+Date: 2026-12-21 (Windows x64, AIBASE2)
+
+Command (clean config: -n with a minimal fpc.cfg that contains only FPC RTL paths, no C:\zlib library paths):
+  fpc.exe -n @fpc_clean.cfg -Mdelphi -O2 -B -vt
+          -Fu"R:\Z-CVTool\src;R:\Z-CVTool\dep\base;R:\Z-CVTool\dep\raster;R:\Z-CVTool\dep\render"
+          -Fi"R:\Z-CVTool\src;R:\Z-CVTool\dep\base;R:\Z-CVTool\dep\raster;R:\Z-CVTool\dep\render"
+          -FU<units_out> -FE<units_out> cvsmoke.pas
+
+Result:
+  exit code        : 0
+  wall time        : 30.6 s (compiler reported 30.5 sec)
+  lines compiled   : 426,369
+  code             : 954,096 bytes
+  data             : 20,484 bytes
+  repository units : 253  (60 from src/ + 193 from dep/)
+  not compiled     : Z.DrawEngine.LCL.OpenGL.pas (LCL), Z.Delphi.JsonDataObjects.pas (Delphi branch only),
+                     Z.MD5.pas (Windows-Delphi branch only; FPC falls back to Z.UnicodeMixedLib.umlMD5)
+  external units   : 0 (every compiled repository unit resolved from R:\Z-CVTool\*)
+
+Meaning: the repository compiles on FPC using only its own src/ and dep/ directories plus the standard FPC RTL.

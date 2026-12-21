@@ -1,0 +1,26 @@
+PascalUnitRewriter (PRP) identity-run record — Z-CVTool
+Tools: PascalRewriteModelCli.exe, PRP.exe (X:\zAI\Binary)
+Spec: source-data/pascal-unit-rewriter/job.json (schema pascal-unit-rewrite/v1)
+      units: 0, symbols: 0, custom: 0  (namespace unchanged in this round)
+Date: 2026-12-21 (Windows x64, AIBASE2)
+
+Model:
+  PascalRewriteModelCli validate --spec job.json  -> VALIDATION_OK (exit 0)
+  PascalRewriteModelCli build --spec job.json     -> BUILD_OK (exit 0), stats define=0 unit=0 pattern=0 custom=0
+
+Run:
+  target = copy of R:\Z-CVTool excluding .git, demo\Binary, demo\Temp and *.exe / *.ppu / *.o / *.log
+           877 files
+  PRP.exe -M:Z-CVTool_Model.OX2 -D:target         -> exit 1, log ends with "done." (expected convention)
+
+Comparison (MD5 of every target file against R:\Z-CVTool):
+  pass 1: 877 files compared, 875 byte-identical, 2 normalised by PRP:
+          demo\_606_CvTool_Components\_606_CvTool_Components.lpr          (1372 -> 1374 bytes, line endings -> CRLF)
+          demo\_606_CvTool_Components\_606_CvTool_ComponentsForm.pas      (1492 -> 1494 bytes, line endings -> CRLF)
+          both files were written back from the PRP output into the repository
+  pass 2: 877 files compared, 877 byte-identical, 0 differences
+
+Note: an earlier PRP pass over the initial 859-file tree normalised two more files, which were written back:
+      dep\raster\Z.Agg.BitsetIterator.pas                (trailing blank line removed)
+      dep\raster\Z.MemoryRaster.MorphologySegmentation.inc (UTF-8 BOM added)
+      These are already part of the repository, so they compare identical now.

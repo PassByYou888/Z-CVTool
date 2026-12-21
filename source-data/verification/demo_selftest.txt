@@ -1,0 +1,86 @@
+Demo self-test record — Z-CVTool
+Host: AIBASE2, Windows x64
+Script: demo\\Run_Demos.ps1 (each exe started with --selftest, working directory demo\\Binary, 180 s timeout)
+Date: 2026-12-21 ~11:13 to 11:20 local time
+Result: Ran 78 demos; all 78 exit=0 and selftest=True; every <project>_selftest.txt contains TOTAL_FAIL=0 and result=PASS
+
+Format per line: <project> TAB <exit code> TAB <selftest.txt exists>
+
+_601_CvTool_Overview	0	True
+_602_CvTool_GrayThreshold	0	True
+_603_CvTool_Filters	0	True
+_604_CvTool_Edges	0	True
+_605_CvTool_Morphology	0	True
+_606_CvTool_Components	0	True
+_607_CvTool_Geometry	0	True
+_608_CvTool_Corners	0	True
+_609_CvTool_Matching	0	True
+_610_CvTool_SiftSurf	0	True
+_611_CvTool_Hough	0	True
+_612_CvTool_TemplateMatch	0	True
+_613_CvTool_Codes	0	True
+_614_CvTool_InpaintClahe	0	True
+_615_CvTool_MserBlobHog	0	True
+_616_CvTool_Pipeline	0	True
+_617_CvTool_Invariants	0	True
+_618_CvTool_Resample	0	True
+_619_CvTool_BinaryDesc	0	True
+_620_CvTool_ColorRange	0	True
+_621_CvTool_Arithmetic	0	True
+_622_CvTool_Border	0	True
+_623_CvTool_Contours	0	True
+_624_CvTool_ShapeFit	0	True
+_625_CvTool_Histogram	0	True
+_626_CvTool_Segment	0	True
+_627_CvTool_GeometryOps	0	True
+_628_CvTool_Filters2D	0	True
+_629_CvTool_Motion3D	0	True
+_630_CvTool_PhotoColor	0	True
+_631_CvTool_ChannelsAlg	0	True
+_632_CvTool_DerivModes	0	True
+_633_CvTool_Pyramid	0	True
+_634_CvTool_Clahe	0	True
+_635_CvTool_FloodFill	0	True
+_636_CvTool_GrabCut	0	True
+_637_CvTool_Bilateral	0	True
+_638_CvTool_HoughGrid	0	True
+_639_CvTool_CannyParams	0	True
+_640_CvTool_KMeans	0	True
+_641_CvTool_Watershed	0	True
+_642_CvTool_HuMatch	0	True
+_643_CvTool_Surf	0	True
+_644_CvTool_Inpaint	0	True
+_645_CvTool_QrRobust	0	True
+_646_CvTool_BarcodeWalls	0	True
+_647_CvTool_HogGrid	0	True
+_648_CvTool_FlowParams	0	True
+_649_CvTool_ThresholdModes	0	True
+_650_CvTool_MorphShapes	0	True
+_651_CvTool_ComponentLabels	0	True
+_652_CvTool_HoughBins	0	True
+_653_CvTool_ResizeMethods	0	True
+_654_CvTool_BlurKernels	0	True
+_655_CvTool_RemapWarp	0	True
+_656_CvTool_DistanceFields	0	True
+_657_CvTool_ChannelPlanes	0	True
+_658_CvTool_AffineFit	0	True
+_659_CvTool_FilterExtra	0	True
+_660_CvTool_PolarShift	0	True
+_661_CvTool_Accumulators	0	True
+_662_CvTool_ShapeMetric	0	True
+_663_CvTool_GreyMorph	0	True
+_664_CvTool_ColorSpaces	0	True
+_665_CvTool_PyramidRecon	0	True
+_666_CvTool_MomentOrientation	0	True
+_667_CvTool_TransformAlgebra	0	True
+_668_CvTool_StatsNorms	0	True
+_669_CvTool_NormalizeModes	0	True
+_670_CvTool_BlobFilters	0	True
+_671_CvTool_MserScale	0	True
+_672_CvTool_TemplateAlgebra	0	True
+_673_CvTool_SvdRank	0	True
+_674_CvTool_HomographyFit	0	True
+_675_CvTool_CameraModel	0	True
+_676_CvTool_SiftScale	0	True
+_677_CvTool_FastArc	0	True
+_678_CvTool_FlipAxis	0	True

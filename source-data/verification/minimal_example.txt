@@ -1,0 +1,8 @@
+Minimal example record — Z-CVTool
+Host: AIBASE2, Windows x64
+Compiler: FPC 3.2.2 Win64, -n @fpc_clean.cfg -Mdelphi -O2, search paths only R:\Z-CVTool\src and dep\{base,raster,render}
+Program: docs/README.md "minimal integration" example (LoadFromFile -> BuildFromRaster -> OtsuThresholdPlane ->
+         ThresholdPlaneTo -> ToRaster -> SaveToPNGFile)
+Result:
+  build: exit 0, 4.6 s, 24,590 lines (only units actually referenced by the example)
+  run  : input demo\assets\cvtool_shapes.png (720x540) -> printed OTSU=126, wrote output.png (5,624 bytes), exit 0

@@ -1,0 +1,37 @@
+CodeBuilder export record — Z-CVTool
+Tool: SourceCodeBuilderTool.exe (X:\zAI_Key\SourceCodeBuilderTool\Win64\Release)
+Config: source-data/codebuilder/Z-CVTool.code_cfg
+Date: 2026-12-21 (Windows x64, AIBASE2)
+
+summary:
+  rules used     : 5
+  files selected : 364
+  files copied   : 144
+  files excluded : 0
+  files patched  : 219
+  files unchanged: 0
+  headers applied: 0
+  define planted : 0
+  include added  : 1
+  files verified : 253
+  directives ok  : 219
+  directives bad : 0
+  errors         : 0
+RESULT: SUCCESS
+
+Exported layout:
+  src/          60 files  (Z.MemoryRaster.CVTOOL.*.pas, from X:\Render)
+  dep/raster/  216 files  (from X:\Render)
+  dep/render/    2 files  (Z.DrawEngine.pas from X:\Render, Z.DrawEngine.LCL.OpenGL.pas from X:\Render\LCL_Opengl)
+  dep/base/     86 files  (from X:\)
+  total        364 files
+
+Notes:
+  - The initial export was computed from a textual uses-closure (356 files). A clean FPC build and a Delphi dcc64
+    build then exposed 8 more files that the textual scan had missed because they are reached only through
+    conditional branches: Z.MD5.pas, Z.MD5_32.obj, Z.MD5_64.obj, Z.Instance.Tool.pas, Z.LZ4_Pas.pas,
+    Z.Snappy_Pas.pas, Z.Status.Exception_Helper.pas and Z.Delphi.JsonDataObjects.pas (356 + 8 = 364).
+  - 4 unused font files from the upstream tree (MemoryRasterFont.zFont, MemoryRasterLargeFont.zFont,
+    MemoryRaster_LargeFont.RES, MemoryRaster_LargeFont.rc) were never included in the final config.
+  - Z.Delphi.JsonDataObjects.pas is patched by CodeBuilder with an inserted {$I Z.Define.inc}
+    (the one "include added: 1").
