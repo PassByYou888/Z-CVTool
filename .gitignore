@@ -1,0 +1,25 @@
+# Compiler / IDE intermediates
+*.dcu
+*.ppu
+*.o
+*.or
+*.rst
+*.compiled
+*.dsk
+*.identcache
+*.local
+*.stat
+*.dbg
+*.map
+*.log
+__history/
+__recovery/
+
+# Local tool output
+/.scb_manifest
+/include_path.txt
+
+# Demo build outputs (screenshots are committed under /demo/screenshots)
+/demo/Binary/
+/demo/Temp/
+/demo/*/lib/

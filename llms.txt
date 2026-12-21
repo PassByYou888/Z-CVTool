@@ -1,0 +1,112 @@
+# Z-CVTool
+
+> Standalone image-processing and computer-vision toolbox in pure Object Pascal (Delphi 13 / Free Pascal 3.2.2). 60 CV operator units, minimal dependency closure (base + raster engine + render engine), 78 runnable Lazarus lab benches with screenshots. Repository: https://github.com/PassByYou888/Z-CVTool
+
+## Summary
+
+Z-CVTool is the open-source extraction of the CVTOOL system from the Z family's `Z.MemoryRaster.CVTOOL.*` units. It provides 60 Pascal units of OpenCV-style image-processing and computer-vision operators on a single 8-bit plane type (`TRasterPlane8`), bridging to the `TMRaster` image container of the Z-Raster raster engine. The repository depends only on the raster engine (`dep/raster`, `Z.MemoryRaster` + AGG + in-memory JPEG / PNG / WEBP / JPEG-LS codecs) and the render engine (`dep/render`, `Z.DrawEngine` + LCL OpenGL backend) plus the minimal base library (`dep/base`). It does not include FFmpeg, H.264 / H.265, MiniAudio, Opus or GBK. GPL-3.0; third-party notices and residual risks are disclosed in `THIRD_PARTY_NOTICES.md`, `LICENSES/` and the root README risk checklist.
+
+## Key facts
+
+- `src/`: 60 `.pas` units (`Z.MemoryRaster.CVTOOL.*`), 31,406 lines.
+- `dep/`: 304 files — `dep/base` 86 (36 `.pas`, 48 `.inc`, 2 `.obj`), `dep/raster` 216 (157 `.pas`, 57 `.inc`, 1 `.rc`, 1 `.RES`), `dep/render` 2 `.pas`; 286,012 lines in total.
+- `demo/`: 78 Lazarus / LCL benches — `_601`–`_617` overview and classic pipelines (17), `_618`–`_678` per-unit parameter benches (61); 11 real test assets in `demo/assets`; 78 JPG screenshots in `demo/screenshots`.
+- Namespace unchanged from upstream (`Z.*`); PRP ran as an empty-rule identity task (0 unit, 0 symbol, 0 custom rules).
+- CodeBuilder export: 5 rules, 364 files, 219 include directives normalised, 0 errors.
+- Licence: GPL-3.0 (`LICENSE`), third-party licences in `LICENSES/` (AGG-2.4, Apache-2.0, BSD-3-Clause CharLS, BSD-3-Clause libwebp, IJG, LGPL-3.0, MIT).
+
+## Capabilities
+
+- Arithmetic and logic, colour spaces (Gray, HSV, HLS, RGB channel split/merge, LUT, normalise, in-range masks).
+- Blur and filters: box, Gaussian, median, bilateral, custom 2D kernels, separable filters, Gabor, Sobel / Scharr / Laplacian derivatives.
+- Morphology: binary and grey dilation/erosion/opening/closing, kernels, distance transform, flood fill.
+- Thresholding: binary / inverse / truncate / to-zero / to-zero-inverse, Otsu automatic threshold, adaptive threshold, CLAHE.
+- Edges and corners: Canny, Harris, Shi-Tomasi, FAST.
+- Features and matching: ORB, BRISK, SIFT, SURF, HOG descriptors, template matching (6 methods), homography / affine / RANSAC / LK optical flow / phase correlation, camera model and undistortion.
+- Hough transforms (lines and circles), contours, convex hull, shape fitting, Hu moments, shape matching, connected components, blob detection, MSER.
+- Segmentation: K-means, watershed, GrabCut, flood fill.
+- Geometry: resize (nearest / linear / area / cubic), Gaussian and Laplacian pyramids, warpAffine / warpPerspective, remap, warpPolar, flip, transpose, rotate, concat, subpixel shifts.
+- Photo and codes: inpainting (Telea / Navier-Stokes style), seamless clone, QR code decoding, EAN-13 barcode decoding.
+- Image I/O through `TMRaster`: PNG, JPEG, WEBP, JPEG-LS, BMP and more (from `Z.MemoryRaster`).
+
+## Quick start
+
+```powershell
+powershell -ExecutionPolicy Bypass -File demo\Build_Demos.ps1
+powershell -ExecutionPolicy Bypass -File demo\Run_Demos.ps1
+```
+
+Add `src`, `dep/base`, `dep/raster`, `dep/render` to the compiler unit search path. Minimal program (FPC `-Mdelphi -O2` or Delphi Win64):
+
+```pascal
+uses Z.Core, Z.MemoryRaster, Z.MemoryRaster.CVTOOL.Base, Z.MemoryRaster.CVTOOL.Threshold;
+var Src, OutRaster: TMRaster; Plane, Mask: TRasterPlane8; T: Byte;
+begin
+  Src := NewRaster;
+  try
+    Src.LoadFromFile('input.png');
+    Plane := TRasterPlane8.Create;
+    Mask := TRasterPlane8.Create;
+    try
+      Plane.BuildFromRaster(Src);
+      T := OtsuThresholdPlane(Plane);
+      ThresholdPlaneTo(Plane, Mask, T, 255);
+      OutRaster := Mask.ToRaster;
+      try OutRaster.SaveToPNGFile('output.png'); finally DisposeObject(OutRaster); end;
+    finally DisposeObject(Plane); DisposeObject(Mask); end;
+  finally DisposeObject(Src); end;
+end;
+```
+
+This snippet was compiled and run on Windows x64 (FPC 3.2.2), producing `OTSU=126` on the 720x540 test image.
+
+## API unit map
+
+All 60 units live in `src/` and start with `Z.MemoryRaster.CVTOOL.`; see `docs/units.md` for line counts. Functional groups: Base (plane type, grey conversion, colour helpers), Arithmetic, LUT, Normalize, Stats, Statistical, Histogram, Channels, Color, HLS, Threshold, Clahe, Blur, Gaussian, Bilateral, Filter2D, FilterExtra, Deriv, Morph, DistanceTransform, FloodFill, Canny, Corner, CornerExtra, Fast, Features, Orb, Brisk, Sift, Surf, Hog, TemplateMatch, Hough, Contours, Shape, MatchShapes, Moments, ConnectedComponents, BlobDetector, Mser, Segmentation, KMeans, GrabCut, Inpaint, Photo, Geometry, GeometryExtra, Resize, Pyr, Warp, WarpPolar, Remap, Calib3D (camera model), Homography, OpticalFlow, PhaseCorrelate, QRCode, Barcode, Border, CoreExtra.
+
+Core type: `TRasterPlane8` — single-channel 8-bit plane, row-major, no padding, exactly `Width * Height` bytes. Bridge to images with `BuildFromRaster` (default grey = arithmetic mean `(R+G+B)/3`, not BT.601; use `gmLuma` for BT.601) and `ToRaster`. Integral images use Int64.
+
+## Repository index
+
+- `src/` — 60 CV units (the main deliverable).
+- `dep/base/`, `dep/raster/`, `dep/render/` — minimal dependency layers; see `dep/README.md`.
+- `demo/` — 78 projects, shared `Common/` shell, `assets/`, `Build_Demos.ps1`, `Run_Demos.ps1`, `pmmake.pms`, `screenshots/`; see `demo/README.md`.
+- `docs/README.md`, `docs/README_en.md`, `docs/units.md` — usage conventions and unit map.
+- `source-data/` — CodeBuilder `Z-CVTool.code_cfg` (5 rules), PRP `job.json` + `Z-CVTool.OX2` + `Z-CVTool_Model.OX2` + reports, `verification/` logs; see `source-data/README.md`.
+- `LICENSE`, `THIRD_PARTY_NOTICES.md`, `LICENSES/README.md`, `README.md`, `README_en.md`, `llms.txt`.
+
+## Demos and screenshots
+
+78 Lazarus / LCL benches: `_601_CvTool_Overview` through `_617_CvTool_Invariants` are overview and classic-pipeline showcases; `_618_CvTool_Resample` through `_678_CvTool_FlipAxis` are per-unit parameter benches. Each supports `--selftest`, writing `<project>_selftest.txt`, `<project>_board.png`, `<project>_screen.png`, `<project>_run.log`. All 78 screenshots are embedded with one-line captions at the end of `README.md` and `README_en.md`, stored as quality-50 JPGs in `demo/screenshots/`; source PNGs are not committed.
+
+## Verification
+
+- CodeBuilder export: 5 rules, 364 files, 219 directives ok, 0 bad, 0 errors (RESULT SUCCESS).
+- PascalUnitRewriter: VALIDATION_OK / BUILD_OK, stats 0/0/0/0; 877 files compared by MD5, 877 identical after writing back 2 normalised demo files, 0 differences.
+- FPC 3.2.2 Win64 smoke (`-Mdelphi -O2`, repository paths only): 253 units (60 + 193), 426,369 lines, 30.5 s, exit 0.
+- Delphi 13 dcc64 Win64 smoke: 254 units (60 + 194; excludes LCL `Z.DrawEngine.LCL.OpenGL.pas`), 431,993 lines, 15.14 s, 254 DCUs, exit 0; compile only, not run.
+- Demo build: 78 `lazbuild` projects built 78/78.
+- Demo self-test: 78 `--selftest` runs passed 78/78 (exit=0, TOTAL_FAIL=0, result=PASS for every bench).
+- Screenshots: 78 PNGs -> quality-50 JPG via MemoryRaster `SaveToJpegYCbCrFile`; PNG 17,407,361 bytes -> JPG 8,739,807 bytes; JPEG header and dimensions verified per file.
+- Logs: `source-data/verification/`.
+
+## Limits
+
+- Verified on Windows x64 only (FPC 3.2.2 and Delphi 13); Linux, macOS and ARM are untested. Demos are Lazarus-only; no Delphi demo projects.
+- Operators follow OpenCV-style semantics but are not guaranteed bit-exact with OpenCV; known differences (grey conversion, integral images) are documented in `docs/README.md`.
+- `Z.DrawEngine.LCL.OpenGL.pas` needs Lazarus LCL; Delphi compile scope excludes it.
+- Not legal advice: GPL-3.0 obligations, third-party licences (AGG-2.4, IJG, BSD-3-Clause, MIT, Apache-2.0, LGPL-3.0), unverified origins (built-in bitmap font RES, Serpent/MARS/Twofish reference notes, Lena demo image), SIFT/SURF historical patent background, no warranty. See `THIRD_PARTY_NOTICES.md` and the README risk checklist.
+
+## Related projects
+
+The Z family (no mandatory code dependency between repositories; each is standalone, but they form one Object Pascal stack). Z-CVTool sits on top of Z-Raster's raster + render engines and is the image-processing / computer-vision branch:
+
+- Raster and render foundation: Z-Raster — https://github.com/PassByYou888/Z-Raster
+- Audio/video application framework (upper layer): Z-MediaKit — https://github.com/PassByYou888/Z-MediaKit
+- Video support libraries: Z-H264 — https://github.com/PassByYou888/Z-H264, Z-H265 — https://github.com/PassByYou888/Z-H265
+- Audio support libraries: MiniAudioPortPascal — https://github.com/PassByYou888/MiniAudioPortPascal, Z-MP3 — https://github.com/PassByYou888/Z-MP3, Z-AAC — https://github.com/PassByYou888/Z-AAC, Z-Flac — https://github.com/PassByYou888/Z-Flac, Z-Opus — https://github.com/PassByYou888/Z-Opus
+- Build tooling: Z-PasMake — https://github.com/PassByYou888/Z-PasMake
+
+## Keywords
+
+Object Pascal, Delphi, Free Pascal, Lazarus, computer vision, image processing, OpenCV-style, raster, TRasterPlane8, Z.MemoryRaster, threshold, Otsu, CLAHE, morphology, Canny, Sobel, Gaussian, bilateral filter, Harris, FAST, ORB, BRISK, SIFT, SURF, HOG, template matching, Hough transform, contours, Hu moments, connected components, MSER, watershed, GrabCut, K-means, optical flow, homography, camera calibration, inpainting, QR code, EAN-13 barcode, Z-Raster, Z family, GPL-3.0
