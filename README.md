@@ -108,14 +108,14 @@ powershell -ExecutionPolicy Bypass -File demo\Run_Demos.ps1
 本仓库根目录 `LICENSE` 为 GNU GPL v3.0。使用、修改或分发之前请自行完成下面四步快速自评；**本清单不是法律意见，也不构成权利无瑕疵担保**。
 
 1. **GPL-3.0 分发义务**：如果你分发本仓库代码（包括修改版）或把它链接进自己的程序并对外分发，需要按 GPL-3.0 提供对应源码、保留版权与许可声明。仅内部使用或在 GPL-3.0 兼容项目中使用则风险较低；闭源商业分发前请评估合规路径。
-2. **第三方组件许可**：`dep/` 不是全部作者原创，包含 AGG 2.4（AGG-2.4 许可）、IJG JPEG（IJG 许可）、libwebp 派生（BSD-3-Clause）、CharLS 参考（BSD-3-Clause）、pascal_jls 与 JsonDataObjects（MIT）、mbed TLS Blowfish（Apache-2.0）、MD5 x64 汇编（本仓库按 LGPL-3.0-or-later 使用）。全文与逐项说明见 `LICENSES/` 与 `THIRD_PARTY_NOTICES.md`，请逐份核对是否满足你的分发方式。
+2. **第三方组件许可**：`dep/` 不是全部作者原创，包含 AGG 2.4（AGG-2.4 许可）、IJG JPEG（IJG 许可）、libwebp 派生（BSD-3-Clause）、CharLS 参考（BSD-3-Clause）、pascal_jls 与 JsonDataObjects（MIT）、mbed TLS Blowfish（Apache-2.0）、MD5 x64 汇编（本仓库按 LGPL-3.0-or-later 使用），以及 CVTool 派生单元所引用的 OpenCV（OpenCV 4.x 为 Apache-2.0，早期 3.x 为 BSD-3-Clause）。全文与逐项说明见 `LICENSES/` 与 `THIRD_PARTY_NOTICES.md`，请逐份核对是否满足你的分发方式。
 3. **尚未完全核实来源的内容**：内置默认位图字体 `dep/raster/MemoryRaster_DefaultFont.RES` 的原始字体许可未记录；`Z.Cipher.imp_*.inc` 中 Serpent / MARS / Twofish 参考实现注释未单独声明许可；演示素材 `demo/assets/cvtool_lena.png` 是公开测试图，不属本仓库原创。商业发布前应替换或补齐许可证明。
 4. **算法与专利**：SIFT、SURF 等特征算法存在历史专利背景（依司法辖区与用途而不同）；本仓库的 GPL-3.0 许可只涉及著作权，不提供专利授权或 FTO（自由实施）分析。若在商业产品中使用相关单元，请自行评估。
 5. **无担保**：本仓库按“现状”提供，不附带任何明示或暗示担保；算子数值、识别率与性能需在你的数据上自行验证。
 
 ## 算法、著作权与专利说明
 
-`src/` 的 60 个 CVTOOL 单元是作者按公开图像处理与计算机视觉算法文献、参照 OpenCV 公开文档的函数语义与参数口径重写的 Object Pascal 实现，文件头标注为 "upstream derived support layer"；仓库**不包含 OpenCV 的 C++ 源码**，也不链接 OpenCV。`dep/raster/` 内的光栅编解码、AGG 光栅化器、JPEG-LS 路径等按各自上游许可分发并保留原版权提示。逐文件归属、上游链接、许可兼容性与修改声明见 `THIRD_PARTY_NOTICES.md`，第三方许可全文在 `LICENSES/`。
+`src/` 的 60 个 CVTOOL 单元中，有 57 个文件头明确写有 `Source of truth: modules/...` 或 `Ported from` 并点名 OpenCV 源码文件，属于 OpenCV 的派生/移植线索；相关部分按 OpenCV 4.x 的 **Apache-2.0**（早期 3.x 为 BSD-3-Clause）保留 OpenCV 版权、NOTICE、修改声明与许可义务。仓库不包含完整 OpenCV 工程，也不链接 OpenCV 动态库，但不再将相关单元表述为“完全不含 OpenCV 源码”的独立重写。`dep/raster/` 内的光栅编解码、AGG 光栅化器、JPEG-LS 路径等按各自上游许可分发并保留原版权提示。逐文件归属、上游链接、许可兼容性与修改声明见 `THIRD_PARTY_NOTICES.md`，第三方许可全文在 `LICENSES/`。
 
 ## 许可证
 

@@ -115,7 +115,7 @@ The root `LICENSE` is GNU GPL v3.0. Before using, modifying or distributing this
 
 ## Algorithms, copyright and patents
 
-The 60 CVTOOL units in `src/` are Object Pascal implementations written by the author from public image-processing and computer-vision literature, following the function semantics and parameter conventions of OpenCV's public documentation; the file headers call them an "upstream derived support layer". The repository **contains no OpenCV C++ source** and does not link OpenCV. The raster codecs, AGG rasteriser and JPEG-LS path under `dep/raster/` are distributed under their respective upstream licences with original notices kept. Per-file attribution, upstream links, licence compatibility and modification notes are in `THIRD_PARTY_NOTICES.md`; third-party licence texts are in `LICENSES/`.
+Of the 60 CVTOOL units in `src/`, 57 unit headers explicitly cite `Source of truth: modules/...` or `Ported from` and name OpenCV source files, which is evidence of OpenCV-derived/ported code. Those parts remain subject to OpenCV 4.x **Apache-2.0** (earlier 3.x: BSD-3-Clause) attribution, NOTICE, modification-statement and license obligations. The repository does not contain the full OpenCV project and does not link OpenCV shared libraries, but the affected units are not described here as wholly independent rewrites without OpenCV provenance. The raster codecs, AGG rasteriser and JPEG-LS path under `dep/raster/` are distributed under their respective upstream licences with original notices kept. Per-file attribution, upstream links, licence compatibility and modification notes are in `THIRD_PARTY_NOTICES.md`; third-party licence texts are in `LICENSES/`.
 
 ## Licence
 

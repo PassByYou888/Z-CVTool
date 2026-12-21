@@ -5,7 +5,7 @@
 ## 0. 总体结论
 
 - 本仓库根目录 [`LICENSE`](LICENSE) 为 GNU GPL v3.0 全文，仓库整体按 GPL-3.0 分发。
-- `src/` 是母体 `X:\Render` 中的 `Z.MemoryRaster.CVTOOL.*` 60 个单元（类 OpenCV 的图像处理与计算机视觉算子），文件头自述为 **"upstream derived support layer"**，即按公开算法文献与上游 API 口径移植/重写的 Pascal 实现，不包含 OpenCV 的 C++ 源码。
+- `src/` 是母体 `X:\Render` 中的 `Z.MemoryRaster.CVTOOL.*` 60 个单元（图像处理与计算机视觉算子），文件头自述为 **"upstream derived support layer"**；其中 57 个单元的文件头明确引用 OpenCV `modules/...` 源码路径或标注 `Ported from`，应按 OpenCV 4.x（Apache-2.0；早期 3.x 为 BSD-3-Clause）保留版权、NOTICE、修改声明与许可义务。仓库不包含完整 OpenCV 工程，也不链接 OpenCV 动态库，但相关单元不再表述为与 OpenCV 无关的独立重写。
 - `dep/` 是从 Z 系母体代码经 CodeBuilder 按编译闭包导出的依赖层：`dep/base`（Z 基础库）、`dep/raster`（光栅引擎 `Z.MemoryRaster*` / `Z.Agg.*` / `Z.JLS.*` 及内置图像编解码）、`dep/render`（渲染引擎 `Z.DrawEngine.pas` 与 LCL OpenGL 后端 `Z.DrawEngine.LCL.OpenGL.pas`）。这些文件不是全部作者原创：包含作者的 Z 基础库、光栅库与渲染引擎，也包含下列第三方组件、移植与参考实现。
 - 本轮**未改命名空间**：单元名保持母体的 `Z.MemoryRaster.CVTOOL.*` / `Z.*` 原名（见 `source-data/pascal-unit-rewriter/job.json`，PRP 空规则身份运行）。
 - 本仓库只包含光栅与渲染两条依赖链，不包含 FFmpeg、H.264 / H.265、MiniAudio、Opus、GBK 等其它 Z 系模块。
@@ -17,7 +17,7 @@
 - **版权**: Copyright (C) 2024-2026 老张 (PassByYou888)。
 - **来源**: 按公开图像处理/计算机视觉算法文献与 OpenCV 风格 API 口径移植、重写的 Pascal 实现（`CVTOOL.Base.pas` 文件头注明 "upstream derived support layer"）；`demo/` 中的 78 台演示逐台说明其算法口径与参数。
 - **许可**: GPL-3.0（作者编写部分）。
-- **注意**: 算法名称、参数语义与部分常量口径参照 OpenCV 公开文档；仓库不包含 OpenCV 源码。SIFT / SURF 等算法存在历史专利背景（见第 2 节）。
+- **注意**: 57 个单元的文件头点名 OpenCV 源码文件，属于 OpenCV 4.x 派生/移植线索（Apache-2.0，早期 3.x BSD-3-Clause），须保留 OpenCV 归属、NOTICE 与修改声明；仓库不包含完整 OpenCV 工程。SIFT / SURF 等算法存在历史专利背景（见第 2 节）。
 
 ### 1.2 Z 基础库（`dep/base/Z.*.pas` 与 `Z.Core.*.inc` 等）
 
