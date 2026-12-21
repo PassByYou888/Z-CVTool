@@ -5,7 +5,7 @@
 ## 0. 总体结论
 
 - 本仓库根目录 [`LICENSE`](LICENSE) 为 GNU GPL v3.0 全文，仓库整体按 GPL-3.0 分发。
-- `src/` 是母体 `X:\Render` 中的 `Z.MemoryRaster.CVTOOL.*` 60 个单元（图像处理与计算机视觉算子），文件头自述为 **"upstream derived support layer"**；其中 57 个单元的文件头明确引用 OpenCV `modules/...` 源码路径或标注 `Ported from`，应按 OpenCV 4.x（Apache-2.0；早期 3.x 为 BSD-3-Clause）保留版权、NOTICE、修改声明与许可义务。仓库不包含完整 OpenCV 工程，也不链接 OpenCV 动态库，但相关单元不再表述为与 OpenCV 无关的独立重写。
+- `src/` 是母体 `<core-lib>\Render` 中的 `Z.MemoryRaster.CVTOOL.*` 60 个单元（图像处理与计算机视觉算子），文件头自述为 **"upstream derived support layer"**；其中 57 个单元的文件头明确引用 OpenCV `modules/...` 源码路径或标注 `Ported from`，应按 OpenCV 4.x（Apache-2.0；早期 3.x 为 BSD-3-Clause）保留版权、NOTICE、修改声明与许可义务。仓库不包含完整 OpenCV 工程，也不链接 OpenCV 动态库，但相关单元不再表述为与 OpenCV 无关的独立重写。
 - `dep/` 是从 Z 系母体代码经 CodeBuilder 按编译闭包导出的依赖层：`dep/base`（Z 基础库）、`dep/raster`（光栅引擎 `Z.MemoryRaster*` / `Z.Agg.*` / `Z.JLS.*` 及内置图像编解码）、`dep/render`（渲染引擎 `Z.DrawEngine.pas` 与 LCL OpenGL 后端 `Z.DrawEngine.LCL.OpenGL.pas`）。这些文件不是全部作者原创：包含作者的 Z 基础库、光栅库与渲染引擎，也包含下列第三方组件、移植与参考实现。
 - 本轮**未改命名空间**：单元名保持母体的 `Z.MemoryRaster.CVTOOL.*` / `Z.*` 原名（见 `source-data/pascal-unit-rewriter/job.json`，PRP 空规则身份运行）。
 - 本仓库只包含光栅与渲染两条依赖链，不包含 FFmpeg、H.264 / H.265、MiniAudio、Opus、GBK 等其它 Z 系模块。
@@ -67,7 +67,7 @@
 ### 1.10 演示素材（`demo/assets/cvtool_*.png`，11 张去重素材）
 
 - **cvtool_lena.png**: 图像处理领域经典测试图（Lena / Lenna），仅用于算法演示与教学对照；该图为公开测试素材，仓库不声明对其拥有版权，也不对其再许可。
-- **其余 10 张**（`shapes.png`、`doc.png`、`noisy.png`、`template.png`、`template_eye.png`、`barcode.png`、`qr.png`、`inpaint.png`、`inpaint_mask.png`、`surf_a.png`）: 来自母体 `X:\Demos\CVTool_Demo` / `X:\Demo_FPC\CVTool_Demo` 的演示测试素材（演示合成或公开扫描样张），仅用于演示页运行与自测；商业分发前请确认素材本身的来源许可或替换为自有素材。
+- **其余 10 张**（`shapes.png`、`doc.png`、`noisy.png`、`template.png`、`template_eye.png`、`barcode.png`、`qr.png`、`inpaint.png`、`inpaint_mask.png`、`surf_a.png`）: 来自母体 `<core-lib>\Demos\CVTool_Demo` / `<core-lib>\Demo_FPC\CVTool_Demo` 的演示测试素材（演示合成或公开扫描样张），仅用于演示页运行与自测；商业分发前请确认素材本身的来源许可或替换为自有素材。
 
 ## 2. 仍需注意的来源/合规边界
 
