@@ -446,3 +446,20 @@ GNU General Public License v3.0，全文见 [`LICENSE`](LICENSE)。第三方组�
 **`_678_CvTool_FlipAxis`** — Flip and transpose: mirrors, axes, handedness。
 
 ![_678_CvTool_FlipAxis — Flip and transpose: mirrors, axes, handedness](demo/screenshots/_678_CvTool_FlipAxis.jpg)
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 渲染与图形体系（S09）
+- 基础库体系（S01）
+
+## 代码量统计
+
+- 代码行（非空、非注释）：291,341 行
+- 物理行：374,697 行
+- 代码文件：602 个
+- 语言构成：Pascal 291,215 行（100.0%）；Shell/Bat/PS 126 行（0.0%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。

@@ -446,3 +446,20 @@ All 78 images below were produced by running each bench with `--selftest` on Win
 **`_678_CvTool_FlipAxis`** — Flip and transpose: mirrors, axes, handedness.
 
 ![_678_CvTool_FlipAxis — Flip and transpose: mirrors, axes, handedness](demo/screenshots/_678_CvTool_FlipAxis.jpg)
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Rendering & Graphics (S09)
+- Core Library (S01)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 291,341
+- Physical lines: 374,697
+- Code files: 602
+- Language breakdown: Pascal 291,215 (100.0%); Shell/Bat/PS 126 (0.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
