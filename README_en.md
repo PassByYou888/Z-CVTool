@@ -6,6 +6,8 @@
 
 [简体中文](README.md) · English
 
+---
+
 ## What this is
 
 Z-CVTool is the self-contained open-source extraction of the CVTOOL layer from the upstream Z Render tree. `src/` holds 60 `Z.MemoryRaster.CVTOOL.*` units (31,406 lines of Pascal) written from public image-processing and computer-vision literature with OpenCV-style function semantics. `dep/` is the minimal compile-time closure with only the base library, the raster engine and the render engine. `demo/` contains 78 Lazarus / LCL lab benches; every one can run unattended via `--selftest` and produce a UI screenshot.
@@ -18,6 +20,8 @@ Z-CVTool is the self-contained open-source extraction of the CVTOOL layer from t
 
 Good fits: local image-processing pipelines in Delphi / Lazarus desktop software, machine-vision preprocessing (thresholding, morphology, contour measurement, template localisation, code reading), algorithm teaching and parameter-tuning benches, and an upper CV toolbox over Z-Raster. If you only need image decode / encode / drawing, use [Z-Raster](https://github.com/PassByYou888/Z-Raster) directly.
 
+---
+
 ## Repository layout
 
 - `src/` — the CV core: 60 `Z.MemoryRaster.CVTOOL.*.pas` units, 31,406 lines. Unit map and line counts: [`docs/units.md`](docs/units.md).
@@ -27,6 +31,8 @@ Good fits: local image-processing pipelines in Delphi / Lazarus desktop software
 - `source-data/` — auditable build inputs: the CodeBuilder export configuration and the PascalUnitRewriter (PRP) job, models and reports; see [`source-data/README_en.md`](source-data/README_en.md).
 - `LICENSES/` — seven third-party licence texts and an index; attributions, modification notes and residual risks are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - `LICENSE` (GPL-3.0), `README.md`, `llms.txt`, `.gitattributes`, `.gitignore`.
+
+---
 
 ## Minimal integration
 
@@ -70,6 +76,8 @@ end;
 
 Note that the default grey conversion in `Z.MemoryRaster` is the arithmetic mean `(R + G + B) / 3`, not BT.601; call `gmLuma` explicitly when comparing against OpenCV. Signatures, edge cases and further conventions live in `docs/README_en.md` and the unit comments; a complete runnable example is `demo/_602_CvTool_GrayThreshold/`.
 
+---
+
 ## Build and verification
 
 From the repository root (requires Lazarus 2.x / 3.x, which bundles FPC 3.2.2):
@@ -93,6 +101,32 @@ Measured for this release (Windows x64):
 
 Verification boundary: only Windows x64 (FPC 3.2.2 / Delphi 13) was built and run. Linux, macOS and ARM are untested. `demo/` contains Lazarus / LCL projects only, with no Delphi demo projects. Demo self-tests exercise the main paths and typical parameters, not bit-exact equivalence with OpenCV; known differences (grey conversion, integral images and others) are listed in `docs/README_en.md`.
 
+---
+
+## Licensing and legal risk checklist (read before use)
+
+The root `LICENSE` is GNU GPL v3.0. Before using, modifying or distributing this repository, assess the four points below yourself. **This checklist is not legal advice and makes no warranty of title.**
+
+1. **GPL-3.0 obligations**: if you distribute the code (including modified versions) or link it into a program you distribute, GPL-3.0 requires you to provide the corresponding source and keep copyright and licence notices. Internal use or use in GPL-3.0-compatible projects is lower risk; evaluate your compliance path before closed-source commercial distribution.
+2. **Third-party licences**: `dep/` is not entirely original to the author. It includes AGG 2.4 (AGG-2.4 licence), IJG JPEG (IJG licence), libwebp-derived code (BSD-3-Clause), CharLS reference logic (BSD-3-Clause), pascal_jls and JsonDataObjects (MIT), mbed TLS Blowfish (Apache-2.0) and MD5 x64 assembly (used here under LGPL-3.0-or-later). Full texts and per-item notes are in `LICENSES/` and `THIRD_PARTY_NOTICES.md`.
+3. **Incompletely verified origins**: the original font licence of the built-in bitmap font `dep/raster/MemoryRaster_DefaultFont.RES` is not recorded; the Serpent / MARS / Twofish reference implementations noted in `Z.Cipher.imp_*.inc` carry no separate licence statement; the demo asset `demo/assets/cvtool_lena.png` is a public test image and not original to this repository. Replace or document them before commercial release.
+4. **Algorithms and patents**: SIFT, SURF and related feature algorithms have a historical patent background (varying by jurisdiction and use). The GPL-3.0 licence covers copyright only and grants no patent licence or freedom-to-operate analysis; evaluate this yourself if you use those units commercially.
+5. **No warranty**: the repository is provided "as is", without any express or implied warranty; verify numerical results, recognition rates and performance on your own data.
+
+---
+
+## Algorithms, copyright and patents
+
+Of the 60 CVTOOL units in `src/`, 57 unit headers explicitly cite `Source of truth: modules/...` or `Ported from` and name OpenCV source files, which is evidence of OpenCV-derived/ported code. Those parts remain subject to OpenCV 4.x **Apache-2.0** (earlier 3.x: BSD-3-Clause) attribution, NOTICE, modification-statement and license obligations. The repository does not contain the full OpenCV project and does not link OpenCV shared libraries, but the affected units are not described here as wholly independent rewrites without OpenCV provenance. The raster codecs, AGG rasteriser and JPEG-LS path under `dep/raster/` are distributed under their respective upstream licences with original notices kept. Per-file attribution, upstream links, licence compatibility and modification notes are in `THIRD_PARTY_NOTICES.md`; third-party licence texts are in `LICENSES/`.
+
+---
+
+## Licence
+
+GNU General Public License v3.0; see [`LICENSE`](LICENSE). Third-party licences: [`LICENSES/README.md`](LICENSES/README.md). For commercial licensing that is incompatible with GPL-3.0, contact the author.
+
+---
+
 ## Related projects: the Z audio/video technology family
 
 These repositories belong to the same Object Pascal family by 老张 (PassByYou888). They have **no mandatory code dependency** on each other and can be used separately, but they form one technology stack; this repository is its image-processing and computer-vision branch.
@@ -105,27 +139,38 @@ These repositories belong to the same Object Pascal family by 老张 (PassByYou8
 
 **Where this repository fits**: Z-CVTool sits on top of Z-Raster, taking its raster engine (`Z.MemoryRaster`, AGG, in-memory JPEG / PNG / WEBP / JPEG-LS codecs) and render engine (`Z.DrawEngine` and the LCL OpenGL backend) as its foundation and adding 60 CV operator units and 78 runnable lab benches. It does not depend on the video codecs or audio libraries; to process video frames or audio, combine it with Z-MediaKit, Z-H264, Z-H265 or the audio family — decode frames on the video side, hand them to the raster layer, then process them with the operators here.
 
-## Licensing and legal risk checklist (read before use)
+---
 
-The root `LICENSE` is GNU GPL v3.0. Before using, modifying or distributing this repository, assess the four points below yourself. **This checklist is not legal advice and makes no warranty of title.**
+## Technology Systems
 
-1. **GPL-3.0 obligations**: if you distribute the code (including modified versions) or link it into a program you distribute, GPL-3.0 requires you to provide the corresponding source and keep copyright and licence notices. Internal use or use in GPL-3.0-compatible projects is lower risk; evaluate your compliance path before closed-source commercial distribution.
-2. **Third-party licences**: `dep/` is not entirely original to the author. It includes AGG 2.4 (AGG-2.4 licence), IJG JPEG (IJG licence), libwebp-derived code (BSD-3-Clause), CharLS reference logic (BSD-3-Clause), pascal_jls and JsonDataObjects (MIT), mbed TLS Blowfish (Apache-2.0) and MD5 x64 assembly (used here under LGPL-3.0-or-later). Full texts and per-item notes are in `LICENSES/` and `THIRD_PARTY_NOTICES.md`.
-3. **Incompletely verified origins**: the original font licence of the built-in bitmap font `dep/raster/MemoryRaster_DefaultFont.RES` is not recorded; the Serpent / MARS / Twofish reference implementations noted in `Z.Cipher.imp_*.inc` carry no separate licence statement; the demo asset `demo/assets/cvtool_lena.png` is a public test image and not original to this repository. Replace or document them before commercial release.
-4. **Algorithms and patents**: SIFT, SURF and related feature algorithms have a historical patent background (varying by jurisdiction and use). The GPL-3.0 licence covers copyright only and grants no patent licence or freedom-to-operate analysis; evaluate this yourself if you use those units commercially.
-5. **No warranty**: the repository is provided "as is", without any express or implied warranty; verify numerical results, recognition rates and performance on your own data.
+Classified by source files:
 
-## Algorithms, copyright and patents
+- Rendering & Graphics (S09)
+- Core Library (S01)
 
-Of the 60 CVTOOL units in `src/`, 57 unit headers explicitly cite `Source of truth: modules/...` or `Ported from` and name OpenCV source files, which is evidence of OpenCV-derived/ported code. Those parts remain subject to OpenCV 4.x **Apache-2.0** (earlier 3.x: BSD-3-Clause) attribution, NOTICE, modification-statement and license obligations. The repository does not contain the full OpenCV project and does not link OpenCV shared libraries, but the affected units are not described here as wholly independent rewrites without OpenCV provenance. The raster codecs, AGG rasteriser and JPEG-LS path under `dep/raster/` are distributed under their respective upstream licences with original notices kept. Per-file attribution, upstream links, licence compatibility and modification notes are in `THIRD_PARTY_NOTICES.md`; third-party licence texts are in `LICENSES/`.
+---
 
-## Licence
+## Code Statistics
 
-GNU General Public License v3.0; see [`LICENSE`](LICENSE). Third-party licences: [`LICENSES/README.md`](LICENSES/README.md). For commercial licensing that is incompatible with GPL-3.0, contact the author.
+- Code lines (non-empty, non-comment): 291,341
+- Physical lines: 374,697
+- Code files: 602
+- Language breakdown: Pascal 291,215 (100.0%); Shell/Bat/PS 126 (0.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
 
-## About the author
+---
 
-老张 (PassByYou888), author of the Z family of open-source Pascal libraries. GitHub: <https://github.com/PassByYou888>.
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+
+- Source size: about 3,579,565 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 71,591,300 input tokens, about 28,636,520 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥1,418 ($200)
+- Claude (Claude Sonnet 5.5/5.6): about ¥3,050 ($430)
+- GPT (GPT-6.2 Sol): about ¥3,050 ($430)
 
 ---
 
@@ -451,31 +496,6 @@ All 78 images below were produced by running each bench with `--selftest` on Win
 
 ---
 
-## Technology Systems
+## About the author
 
-Classified by source files:
-
-- Rendering & Graphics (S09)
-- Core Library (S01)
-
-## Code Statistics
-
-- Code lines (non-empty, non-comment): 291,341
-- Physical lines: 374,697
-- Code files: 602
-- Language breakdown: Pascal 291,215 (100.0%); Shell/Bat/PS 126 (0.0%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
-
----
-
-## Hypothetical AI Regeneration Cost Estimate
-
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
->
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
-
-- Source size: about 3,579,565 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 71,591,300 input tokens, about 28,636,520 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥1,418 ($200)
-- Claude (Claude Sonnet 5.5/5.6): about ¥3,050 ($430)
-- GPT (GPT-6.2 Sol): about ¥3,050 ($430)
+老张 (PassByYou888), author of the Z family of open-source Pascal libraries. GitHub: <https://github.com/PassByYou888>.

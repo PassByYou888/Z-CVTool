@@ -6,6 +6,8 @@
 
 简体中文 · [English](README_en.md)
 
+---
+
 ## 这个项目是什么
 
 Z-CVTool 是把 Z 系母体的 Render 目录里的 CVTOOL 体系剥离出来的自足开源仓库。`src/` 是 60 个 `Z.MemoryRaster.CVTOOL.*` 单元（31,406 行 Pascal），按公开图像处理与计算机视觉算法文献、配合 OpenCV 风格的函数口径编写；`dep/` 是按编译闭包导出的最小依赖层，只有基础库、光栅引擎和渲染引擎三层；`demo/` 是 78 台 Lazarus / LCL 实验台，每台都能用 `--selftest` 无人值守运行并产出界面截图。
@@ -18,6 +20,8 @@ Z-CVTool 是把 Z 系母体的 Render 目录里的 CVTOOL 体系剥离出来的�
 
 适用场景：Delphi / Lazarus 桌面软件里的本地图像处理流水线、机器视觉预处理（二值化、形态学、轮廓测量、模板定位、码识别）、算法教学与参数调参实验台，以及作为 Z-Raster 光栅能力的上层 CV 工具库。如果你只需要图像解码 / 编码 / 绘制，直接用 [Z-Raster](https://github.com/PassByYou888/Z-Raster) 即可，不必带入本仓库。
 
+---
+
 ## 仓库结构
 
 - `src/` — CV 核心，60 个 `Z.MemoryRaster.CVTOOL.*.pas`，31,406 行；单元地图与行数见 [`docs/units.md`](docs/units.md)。
@@ -27,6 +31,8 @@ Z-CVTool 是把 Z 系母体的 Render 目录里的 CVTOOL 体系剥离出来的�
 - `source-data/` — 可审计的构建数据源：CodeBuilder 导出配置与 PascalUnitRewriter（PRP）任务单、模型与报告；说明见 [`source-data/README.md`](source-data/README.md)。
 - `LICENSES/` — 7 份第三方许可全文与说明；第三方归属、修改声明与残余风险见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 - `LICENSE`（GPL-3.0）、`README_en.md`、`llms.txt`、`.gitattributes`、`.gitignore`。
+
+---
 
 ## 最小接入
 
@@ -70,6 +76,8 @@ end;
 
 注意 `Z.MemoryRaster` 默认灰度是算术平均 `(R + G + B) / 3`，不是 BT.601；与 OpenCV 对照时请显式调用 `gmLuma`。函数签名、边界与更多约定以 `docs/README.md` 和源文件注释为准；完整可运行示例见 `demo/_602_CvTool_GrayThreshold/`。
 
+---
+
 ## 构建与验证
 
 在仓库根目录执行（需要 Lazarus 2.x / 3.x，自带 FPC 3.2.2）：
@@ -93,6 +101,32 @@ powershell -ExecutionPolicy Bypass -File demo\Run_Demos.ps1
 
 验证边界：本项目只在 Windows x64（FPC 3.2.2 / Delphi 13）做过编译与演示运行验证，尚未在 Linux、macOS、ARM 平台实测；`demo/` 是 Lazarus / LCL 工程，不提供 Delphi 演示工程。演示与算子自测覆盖的是各单元的主路径与典型参数，不代表与 OpenCV 逐位等价；`docs/README.md` 已列明灰度口径、积分图等已知差异。
 
+---
+
+## 授权与法律风险自评清单（使用前必读）
+
+本仓库根目录 `LICENSE` 为 GNU GPL v3.0。使用、修改或分发之前请自行完成下面四步快速自评；**本清单不是法律意见，也不构成权利无瑕疵担保**。
+
+1. **GPL-3.0 分发义务**：如果你分发本仓库代码（包括修改版）或把它链接进自己的程序并对外分发，需要按 GPL-3.0 提供对应源码、保留版权与许可声明。仅内部使用或在 GPL-3.0 兼容项目中使用则风险较低；闭源商业分发前请评估合规路径。
+2. **第三方组件许可**：`dep/` 不是全部作者原创，包含 AGG 2.4（AGG-2.4 许可）、IJG JPEG（IJG 许可）、libwebp 派生（BSD-3-Clause）、CharLS 参考（BSD-3-Clause）、pascal_jls 与 JsonDataObjects（MIT）、mbed TLS Blowfish（Apache-2.0）、MD5 x64 汇编（本仓库按 LGPL-3.0-or-later 使用），以及 CVTool 派生单元所引用的 OpenCV（OpenCV 4.x 为 Apache-2.0，早期 3.x 为 BSD-3-Clause）。全文与逐项说明见 `LICENSES/` 与 `THIRD_PARTY_NOTICES.md`，请逐份核对是否满足你的分发方式。
+3. **尚未完全核实来源的内容**：内置默认位图字体 `dep/raster/MemoryRaster_DefaultFont.RES` 的原始字体许可未记录；`Z.Cipher.imp_*.inc` 中 Serpent / MARS / Twofish 参考实现注释未单独声明许可；演示素材 `demo/assets/cvtool_lena.png` 是公开测试图，不属本仓库原创。商业发布前应替换或补齐许可证明。
+4. **算法与专利**：SIFT、SURF 等特征算法存在历史专利背景（依司法辖区与用途而不同）；本仓库的 GPL-3.0 许可只涉及著作权，不提供专利授权或 FTO（自由实施）分析。若在商业产品中使用相关单元，请自行评估。
+5. **无担保**：本仓库按“现状”提供，不附带任何明示或暗示担保；算子数值、识别率与性能需在你的数据上自行验证。
+
+---
+
+## 算法、著作权与专利说明
+
+`src/` 的 60 个 CVTOOL 单元中，有 57 个文件头明确写有 `Source of truth: modules/...` 或 `Ported from` 并点名 OpenCV 源码文件，属于 OpenCV 的派生/移植线索；相关部分按 OpenCV 4.x 的 **Apache-2.0**（早期 3.x 为 BSD-3-Clause）保留 OpenCV 版权、NOTICE、修改声明与许可义务。仓库不包含完整 OpenCV 工程，也不链接 OpenCV 动态库，但不再将相关单元表述为“完全不含 OpenCV 源码”的独立重写。`dep/raster/` 内的光栅编解码、AGG 光栅化器、JPEG-LS 路径等按各自上游许可分发并保留原版权提示。逐文件归属、上游链接、许可兼容性与修改声明见 `THIRD_PARTY_NOTICES.md`，第三方许可全文在 `LICENSES/`。
+
+---
+
+## 许可证
+
+GNU General Public License v3.0，全文见 [`LICENSE`](LICENSE)。第三方组件许可见 [`LICENSES/README.md`](LICENSES/README.md)。如果你需要不兼容 GPL-3.0 的商业授权，请联系作者讨论。
+
+---
+
 ## 相关项目：Z 系音视频技术体系
 
 这些仓库同属作者老张（PassByYou888）的 Object Pascal 技术体系。它们之间**没有强制代码依赖**，每个仓库都可以单独取用；但技术层次上属于同一个整体，本仓库是其中的图像处理与计算机视觉分支。
@@ -105,27 +139,38 @@ powershell -ExecutionPolicy Bypass -File demo\Run_Demos.ps1
 
 **本仓库在体系中的位置**：Z-CVTool 位于 Z-Raster 之上，把光栅引擎（`Z.MemoryRaster`、AGG、JPEG / PNG / WEBP / JPEG-LS 内存编解码）与渲染引擎（`Z.DrawEngine` 及 LCL OpenGL 后端）作为底座，向上提供 60 个 CV 算子单元和 78 台可运行实验台。它不依赖视频编解码与音频库；需要处理视频帧或音频时，可与 Z-MediaKit、Z-H264、Z-H265 或音频家族组合使用——由视频侧解码出帧、交给光栅层，再用本仓库的算子处理。
 
-## 授权与法律风险自评清单（使用前必读）
+---
 
-本仓库根目录 `LICENSE` 为 GNU GPL v3.0。使用、修改或分发之前请自行完成下面四步快速自评；**本清单不是法律意见，也不构成权利无瑕疵担保**。
+## 技术体系构成
 
-1. **GPL-3.0 分发义务**：如果你分发本仓库代码（包括修改版）或把它链接进自己的程序并对外分发，需要按 GPL-3.0 提供对应源码、保留版权与许可声明。仅内部使用或在 GPL-3.0 兼容项目中使用则风险较低；闭源商业分发前请评估合规路径。
-2. **第三方组件许可**：`dep/` 不是全部作者原创，包含 AGG 2.4（AGG-2.4 许可）、IJG JPEG（IJG 许可）、libwebp 派生（BSD-3-Clause）、CharLS 参考（BSD-3-Clause）、pascal_jls 与 JsonDataObjects（MIT）、mbed TLS Blowfish（Apache-2.0）、MD5 x64 汇编（本仓库按 LGPL-3.0-or-later 使用），以及 CVTool 派生单元所引用的 OpenCV（OpenCV 4.x 为 Apache-2.0，早期 3.x 为 BSD-3-Clause）。全文与逐项说明见 `LICENSES/` 与 `THIRD_PARTY_NOTICES.md`，请逐份核对是否满足你的分发方式。
-3. **尚未完全核实来源的内容**：内置默认位图字体 `dep/raster/MemoryRaster_DefaultFont.RES` 的原始字体许可未记录；`Z.Cipher.imp_*.inc` 中 Serpent / MARS / Twofish 参考实现注释未单独声明许可；演示素材 `demo/assets/cvtool_lena.png` 是公开测试图，不属本仓库原创。商业发布前应替换或补齐许可证明。
-4. **算法与专利**：SIFT、SURF 等特征算法存在历史专利背景（依司法辖区与用途而不同）；本仓库的 GPL-3.0 许可只涉及著作权，不提供专利授权或 FTO（自由实施）分析。若在商业产品中使用相关单元，请自行评估。
-5. **无担保**：本仓库按“现状”提供，不附带任何明示或暗示担保；算子数值、识别率与性能需在你的数据上自行验证。
+按项目源码文件归类：
 
-## 算法、著作权与专利说明
+- 渲染与图形体系（S09）
+- 基础库体系（S01）
 
-`src/` 的 60 个 CVTOOL 单元中，有 57 个文件头明确写有 `Source of truth: modules/...` 或 `Ported from` 并点名 OpenCV 源码文件，属于 OpenCV 的派生/移植线索；相关部分按 OpenCV 4.x 的 **Apache-2.0**（早期 3.x 为 BSD-3-Clause）保留 OpenCV 版权、NOTICE、修改声明与许可义务。仓库不包含完整 OpenCV 工程，也不链接 OpenCV 动态库，但不再将相关单元表述为“完全不含 OpenCV 源码”的独立重写。`dep/raster/` 内的光栅编解码、AGG 光栅化器、JPEG-LS 路径等按各自上游许可分发并保留原版权提示。逐文件归属、上游链接、许可兼容性与修改声明见 `THIRD_PARTY_NOTICES.md`，第三方许可全文在 `LICENSES/`。
+---
 
-## 许可证
+## 代码量统计
 
-GNU General Public License v3.0，全文见 [`LICENSE`](LICENSE)。第三方组件许可见 [`LICENSES/README.md`](LICENSES/README.md)。如果你需要不兼容 GPL-3.0 的商业授权，请联系作者讨论。
+- 代码行（非空、非注释）：291,341 行
+- 物理行：374,697 行
+- 代码文件：602 个
+- 语言构成：Pascal 291,215 行（100.0%）；Shell/Bat/PS 126 行（0.0%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
 
-## 关于作者
+---
 
-老张（PassByYou888），Z 系开源 Pascal 库作者。GitHub：<https://github.com/PassByYou888>。
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
+>
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
+
+- 源码规模：约 3,579,565 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 71,591,300 tokens、输出约 28,636,520 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥1,418（$200）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥3,050（$430）
+- GPT（GPT-6.2 Sol）：约 ¥3,050（$430）
 
 ---
 
@@ -451,31 +496,6 @@ GNU General Public License v3.0，全文见 [`LICENSE`](LICENSE)。第三方组�
 
 ---
 
-## 技术体系构成
+## 关于作者
 
-按项目源码文件归类：
-
-- 渲染与图形体系（S09）
-- 基础库体系（S01）
-
-## 代码量统计
-
-- 代码行（非空、非注释）：291,341 行
-- 物理行：374,697 行
-- 代码文件：602 个
-- 语言构成：Pascal 291,215 行（100.0%）；Shell/Bat/PS 126 行（0.0%）
-- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
-
----
-
-## AI 重生成成本假设估算
-
-> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
->
-> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
-
-- 源码规模：约 3,579,565 tokens（按 3.34 字符/token 抽样换算）
-- 假设 token 消耗：输入约 71,591,300 tokens、输出约 28,636,520 tokens
-- DeepSeek（deepseek-v4-pro 白天价）：约 ¥1,418（$200）
-- Claude（Claude Sonnet 5.5/5.6）：约 ¥3,050（$430）
-- GPT（GPT-6.2 Sol）：约 ¥3,050（$430）
+老张（PassByYou888），Z 系开源 Pascal 库作者。GitHub：<https://github.com/PassByYou888>。
