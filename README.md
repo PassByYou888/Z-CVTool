@@ -2,12 +2,11 @@
 
 > **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capability/cvtool.html](https://zpascal.net/capability/cvtool.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/Z-CVTool/issues)
 
+> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md)
 
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
 **纯 Object Pascal 的独立图像处理与计算机视觉工具箱（Delphi / Free Pascal 双编译器）：60 个 `Z.MemoryRaster.CVTOOL.*` 单元覆盖滤波、形态学、边缘、阈值、角点、特征点、模板匹配、霍夫变换、轮廓与连通域、图像分割、几何变换、光流、二维码与 EAN-13 条码；只依赖光栅引擎与渲染引擎，自带 78 台可运行的 Lazarus 实验台和逐张界面截图。**
-
-简体中文 · [English](README_en.md)
 
 ---
 
@@ -183,319 +182,319 @@ GNU General Public License v3.0，全文见 [`LICENSE`](LICENSE)。第三方组�
 
 ### 总览与经典流水线（`_601`～`_617`，17 台）
 
-**`_601_CvTool_Overview`** — CVTOOL capability board（标签：Base、Gaussian、Canny、ORB、Components）。
+**`_601_CvTool_Overview`** — CVTool 能力总览板（标签：Base、Gaussian、Canny、ORB、Components）。
 
-![_601_CvTool_Overview — CVTOOL capability board](demo/screenshots/_601_CvTool_Overview.jpg)
+![_601_CvTool_Overview — CVTool 能力总览板](demo/screenshots/_601_CvTool_Overview.jpg)
 
-**`_602_CvTool_GrayThreshold`** — Grey, colour and threshold（标签：Base、Threshold、Color）。
+**`_602_CvTool_GrayThreshold`** — 灰度、彩色与阈值（标签：Base、Threshold、Color）。
 
-![_602_CvTool_GrayThreshold — Grey, colour and threshold](demo/screenshots/_602_CvTool_GrayThreshold.jpg)
+![_602_CvTool_GrayThreshold — 灰度、彩色与阈值](demo/screenshots/_602_CvTool_GrayThreshold.jpg)
 
-**`_603_CvTool_Filters`** — Denoise filters（标签：Family、Blur、Bilateral、Gaussian）。
+**`_603_CvTool_Filters`** — 降噪滤波（标签：Family、Blur、Bilateral、Gaussian）。
 
-![_603_CvTool_Filters — Denoise filters](demo/screenshots/_603_CvTool_Filters.jpg)
+![_603_CvTool_Filters — 降噪滤波](demo/screenshots/_603_CvTool_Filters.jpg)
 
-**`_604_CvTool_Edges`** — Edge operators（标签：Family、Deriv、Canny）。
+**`_604_CvTool_Edges`** — 边缘算子（标签：Family、Deriv、Canny）。
 
-![_604_CvTool_Edges — Edge operators](demo/screenshots/_604_CvTool_Edges.jpg)
+![_604_CvTool_Edges — 边缘算子](demo/screenshots/_604_CvTool_Edges.jpg)
 
-**`_605_CvTool_Morphology`** — Morphology operators（标签：Family、Morph）。
+**`_605_CvTool_Morphology`** — 形态学算子（标签：Family、Morph）。
 
-![_605_CvTool_Morphology — Morphology operators](demo/screenshots/_605_CvTool_Morphology.jpg)
+![_605_CvTool_Morphology — 形态学算子](demo/screenshots/_605_CvTool_Morphology.jpg)
 
-**`_606_CvTool_Components`** — Components and moments（标签：Family、Components、Distance、Moments）。
+**`_606_CvTool_Components`** — 连通域与矩（标签：Family、Components、Distance、Moments）。
 
-![_606_CvTool_Components — Components and moments](demo/screenshots/_606_CvTool_Components.jpg)
+![_606_CvTool_Components — 连通域与矩](demo/screenshots/_606_CvTool_Components.jpg)
 
-**`_607_CvTool_Geometry`** — Resample and warp（标签：Family、Resize、Pyr、Warp、Remap）。
+**`_607_CvTool_Geometry`** — 重采样与形变（标签：Family、Resize、Pyr、Warp、Remap）。
 
-![_607_CvTool_Geometry — Resample and warp](demo/screenshots/_607_CvTool_Geometry.jpg)
+![_607_CvTool_Geometry — 重采样与形变](demo/screenshots/_607_CvTool_Geometry.jpg)
 
-**`_608_CvTool_Corners`** — Corner detectors（标签：Family、Corner、Fast）。
+**`_608_CvTool_Corners`** — 角点检测器（标签：Family、Corner、Fast）。
 
-![_608_CvTool_Corners — Corner detectors](demo/screenshots/_608_CvTool_Corners.jpg)
+![_608_CvTool_Corners — 角点检测器](demo/screenshots/_608_CvTool_Corners.jpg)
 
-**`_609_CvTool_Matching`** — ORB and BRISK matching（标签：Family、Orb、Brisk）。
+**`_609_CvTool_Matching`** — ORB 与 BRISK 匹配（标签：Family、Orb、Brisk）。
 
-![_609_CvTool_Matching — ORB and BRISK matching](demo/screenshots/_609_CvTool_Matching.jpg)
+![_609_CvTool_Matching — ORB 与 BRISK 匹配](demo/screenshots/_609_CvTool_Matching.jpg)
 
-**`_610_CvTool_SiftSurf`** — SIFT and SURF（标签：Family、Sift、Surf）。
+**`_610_CvTool_SiftSurf`** — SIFT 与 SURF（标签：Family、Sift、Surf）。
 
-![_610_CvTool_SiftSurf — SIFT and SURF](demo/screenshots/_610_CvTool_SiftSurf.jpg)
+![_610_CvTool_SiftSurf — SIFT 与 SURF](demo/screenshots/_610_CvTool_SiftSurf.jpg)
 
-**`_611_CvTool_Hough`** — Hough circles（标签：Family、Hough）。
+**`_611_CvTool_Hough`** — 霍夫圆检测（标签：Family、Hough）。
 
-![_611_CvTool_Hough — Hough circles](demo/screenshots/_611_CvTool_Hough.jpg)
+![_611_CvTool_Hough — 霍夫圆检测](demo/screenshots/_611_CvTool_Hough.jpg)
 
-**`_612_CvTool_TemplateMatch`** — Template matching（标签：Family、TemplateMatch）。
+**`_612_CvTool_TemplateMatch`** — 模板匹配（标签：Family、TemplateMatch）。
 
-![_612_CvTool_TemplateMatch — Template matching](demo/screenshots/_612_CvTool_TemplateMatch.jpg)
+![_612_CvTool_TemplateMatch — 模板匹配](demo/screenshots/_612_CvTool_TemplateMatch.jpg)
 
-**`_613_CvTool_Codes`** — QR and EAN-13（标签：Family、QRCode、Barcode）。
+**`_613_CvTool_Codes`** — 二维码与 EAN-13 条码（标签：Family、QRCode、Barcode）。
 
-![_613_CvTool_Codes — QR and EAN-13](demo/screenshots/_613_CvTool_Codes.jpg)
+![_613_CvTool_Codes — 二维码与 EAN-13 条码](demo/screenshots/_613_CvTool_Codes.jpg)
 
-**`_614_CvTool_InpaintClahe`** — Inpaint and CLAHE（标签：Family、Inpaint、Clahe）。
+**`_614_CvTool_InpaintClahe`** — 图像修复与 CLAHE（标签：Family、Inpaint、Clahe）。
 
-![_614_CvTool_InpaintClahe — Inpaint and CLAHE](demo/screenshots/_614_CvTool_InpaintClahe.jpg)
+![_614_CvTool_InpaintClahe — 图像修复与 CLAHE](demo/screenshots/_614_CvTool_InpaintClahe.jpg)
 
-**`_615_CvTool_MserBlobHog`** — MSER, blobs and HOG（标签：Family、Mser、BlobDetector、HOG）。
+**`_615_CvTool_MserBlobHog`** — MSER、斑点与 HOG（标签：Family、Mser、BlobDetector、HOG）。
 
-![_615_CvTool_MserBlobHog — MSER, blobs and HOG](demo/screenshots/_615_CvTool_MserBlobHog.jpg)
+![_615_CvTool_MserBlobHog — MSER、斑点与 HOG](demo/screenshots/_615_CvTool_MserBlobHog.jpg)
 
-**`_616_CvTool_Pipeline`** — One pipeline, end to end。
+**`_616_CvTool_Pipeline`** — 一条端到端流水线。
 
-![_616_CvTool_Pipeline — One pipeline, end to end](demo/screenshots/_616_CvTool_Pipeline.jpg)
+![_616_CvTool_Pipeline — 一条端到端流水线](demo/screenshots/_616_CvTool_Pipeline.jpg)
 
-**`_617_CvTool_Invariants`** — Invariants and exactness（标签：Moments、DistanceTransform、Color）。
+**`_617_CvTool_Invariants`** — 不变量与精确性（标签：Moments、DistanceTransform、Color）。
 
-![_617_CvTool_Invariants — Invariants and exactness](demo/screenshots/_617_CvTool_Invariants.jpg)
+![_617_CvTool_Invariants — 不变量与精确性](demo/screenshots/_617_CvTool_Invariants.jpg)
 
 ### 逐单元参数实验台（`_618`～`_678`，61 台）
 
-**`_618_CvTool_Resample`** — Resampling: kernels, aliasing, pyramids（标签：Resize、Pyr）。
+**`_618_CvTool_Resample`** — 重采样：核函数、混叠与金字塔（标签：Resize、Pyr）。
 
-![_618_CvTool_Resample — Resampling: kernels, aliasing, pyramids](demo/screenshots/_618_CvTool_Resample.jpg)
+![_618_CvTool_Resample — 重采样：核函数、混叠与金字塔](demo/screenshots/_618_CvTool_Resample.jpg)
 
-**`_619_CvTool_BinaryDesc`** — Binary descriptors: Brisk and Orb（标签：Brisk、Orb）。
+**`_619_CvTool_BinaryDesc`** — 二值描述子：BRISK 与 ORB（标签：Brisk、Orb）。
 
-![_619_CvTool_BinaryDesc — Binary descriptors: Brisk and Orb](demo/screenshots/_619_CvTool_BinaryDesc.jpg)
+![_619_CvTool_BinaryDesc — 二值描述子：BRISK 与 ORB](demo/screenshots/_619_CvTool_BinaryDesc.jpg)
 
-**`_620_CvTool_ColorRange`** — Colour spaces and range masks（标签：Color、InRange）。
+**`_620_CvTool_ColorRange`** — 色彩空间与范围掩码（标签：Color、InRange）。
 
-![_620_CvTool_ColorRange — Colour spaces and range masks](demo/screenshots/_620_CvTool_ColorRange.jpg)
+![_620_CvTool_ColorRange — 色彩空间与范围掩码](demo/screenshots/_620_CvTool_ColorRange.jpg)
 
-**`_621_CvTool_Arithmetic`** — Pixel arithmetic, LUT, normalise（标签：Arithmetic、LUT、Normalize）。
+**`_621_CvTool_Arithmetic`** — 像素算术、查找表与归一化（标签：Arithmetic、LUT、Normalize）。
 
-![_621_CvTool_Arithmetic — Pixel arithmetic, LUT, normalise](demo/screenshots/_621_CvTool_Arithmetic.jpg)
+![_621_CvTool_Arithmetic — 像素算术、查找表与归一化](demo/screenshots/_621_CvTool_Arithmetic.jpg)
 
-**`_622_CvTool_Border`** — Border extrapolation and polar warp（标签：Border、WarpPolar）。
+**`_622_CvTool_Border`** — 边界外推与极坐标形变（标签：Border、WarpPolar）。
 
-![_622_CvTool_Border — Border extrapolation and polar warp](demo/screenshots/_622_CvTool_Border.jpg)
+![_622_CvTool_Border — 边界外推与极坐标形变](demo/screenshots/_622_CvTool_Border.jpg)
 
-**`_623_CvTool_Contours`** — Contours, hulls and shape matching（标签：Contours、Shape）。
+**`_623_CvTool_Contours`** — 轮廓、凸包与形状匹配（标签：Contours、Shape）。
 
-![_623_CvTool_Contours — Contours, hulls and shape matching](demo/screenshots/_623_CvTool_Contours.jpg)
+![_623_CvTool_Contours — 轮廓、凸包与形状匹配](demo/screenshots/_623_CvTool_Contours.jpg)
 
-**`_624_CvTool_ShapeFit`** — Fitting geometry to contours（标签：Shape、Contours）。
+**`_624_CvTool_ShapeFit`** — 轮廓几何拟合（标签：Shape、Contours）。
 
-![_624_CvTool_ShapeFit — Fitting geometry to contours](demo/screenshots/_624_CvTool_ShapeFit.jpg)
+![_624_CvTool_ShapeFit — 轮廓几何拟合](demo/screenshots/_624_CvTool_ShapeFit.jpg)
 
-**`_625_CvTool_Histogram`** — Histograms, statistics, reductions。
+**`_625_CvTool_Histogram`** — 直方图、统计与归约。
 
-![_625_CvTool_Histogram — Histograms, statistics, reductions](demo/screenshots/_625_CvTool_Histogram.jpg)
+![_625_CvTool_Histogram — 直方图、统计与归约](demo/screenshots/_625_CvTool_Histogram.jpg)
 
-**`_626_CvTool_Segment`** — Flood fill, k-means, watershed, grabcut。
+**`_626_CvTool_Segment`** — 漫水填充、K 均值、分水岭与 GrabCut。
 
-![_626_CvTool_Segment — Flood fill, k-means, watershed, grabcut](demo/screenshots/_626_CvTool_Segment.jpg)
+![_626_CvTool_Segment — 漫水填充、K 均值、分水岭与 GrabCut](demo/screenshots/_626_CvTool_Segment.jpg)
 
-**`_627_CvTool_GeometryOps`** — Flip, transpose, rotate, concat, subpix。
+**`_627_CvTool_GeometryOps`** — 翻转、转置、旋转、拼接与亚像素。
 
-![_627_CvTool_GeometryOps — Flip, transpose, rotate, concat, subpix](demo/screenshots/_627_CvTool_GeometryOps.jpg)
+![_627_CvTool_GeometryOps — 翻转、转置、旋转、拼接与亚像素](demo/screenshots/_627_CvTool_GeometryOps.jpg)
 
-**`_628_CvTool_Filters2D`** — Custom kernels, separable, variance, gabor。
+**`_628_CvTool_Filters2D`** — 自定义核、可分离滤波、方差滤波与 Gabor。
 
-![_628_CvTool_Filters2D — Custom kernels, separable, variance, gabor](demo/screenshots/_628_CvTool_Filters2D.jpg)
+![_628_CvTool_Filters2D — 自定义核、可分离滤波、方差滤波与 Gabor](demo/screenshots/_628_CvTool_Filters2D.jpg)
 
-**`_629_CvTool_Motion3D`** — Phase correlate, optical flow, homography, projection。
+**`_629_CvTool_Motion3D`** — 相位相关、光流、单应与投影。
 
-![_629_CvTool_Motion3D — Phase correlate, optical flow, homography, projection](demo/screenshots/_629_CvTool_Motion3D.jpg)
+![_629_CvTool_Motion3D — 相位相关、光流、单应与投影](demo/screenshots/_629_CvTool_Motion3D.jpg)
 
-**`_630_CvTool_PhotoColor`** — Otsu, Hough lines, seamless clone, HLS。
+**`_630_CvTool_PhotoColor`** — 大津阈值、霍夫直线、无缝克隆与 HLS。
 
-![_630_CvTool_PhotoColor — Otsu, Hough lines, seamless clone, HLS](demo/screenshots/_630_CvTool_PhotoColor.jpg)
+![_630_CvTool_PhotoColor — 大津阈值、霍夫直线、无缝克隆与 HLS](demo/screenshots/_630_CvTool_PhotoColor.jpg)
 
-**`_631_CvTool_ChannelsAlg`** — Channels and linear algebra。
+**`_631_CvTool_ChannelsAlg`** — 通道与线性代数。
 
-![_631_CvTool_ChannelsAlg — Channels and linear algebra](demo/screenshots/_631_CvTool_ChannelsAlg.jpg)
+![_631_CvTool_ChannelsAlg — 通道与线性代数](demo/screenshots/_631_CvTool_ChannelsAlg.jpg)
 
-**`_632_CvTool_DerivModes`** — Derivative kernels, threshold modes, undistortion。
+**`_632_CvTool_DerivModes`** — 导数核、阈值模式与去畸变。
 
-![_632_CvTool_DerivModes — Derivative kernels, threshold modes, undistortion](demo/screenshots/_632_CvTool_DerivModes.jpg)
+![_632_CvTool_DerivModes — 导数核、阈值模式与去畸变](demo/screenshots/_632_CvTool_DerivModes.jpg)
 
-**`_633_CvTool_Pyramid`** — Gaussian pyramid, exactly。
+**`_633_CvTool_Pyramid`** — 高斯金字塔的精确重建。
 
-![_633_CvTool_Pyramid — Gaussian pyramid, exactly](demo/screenshots/_633_CvTool_Pyramid.jpg)
+![_633_CvTool_Pyramid — 高斯金字塔的精确重建](demo/screenshots/_633_CvTool_Pyramid.jpg)
 
-**`_634_CvTool_Clahe`** — CLAHE, tile by tile。
+**`_634_CvTool_Clahe`** — 逐块 CLAHE。
 
-![_634_CvTool_Clahe — CLAHE, tile by tile](demo/screenshots/_634_CvTool_Clahe.jpg)
+![_634_CvTool_Clahe — 逐块 CLAHE](demo/screenshots/_634_CvTool_Clahe.jpg)
 
-**`_635_CvTool_FloodFill`** — Flood fill, by the rules。
+**`_635_CvTool_FloodFill`** — 按规则漫水填充。
 
-![_635_CvTool_FloodFill — Flood fill, by the rules](demo/screenshots/_635_CvTool_FloodFill.jpg)
+![_635_CvTool_FloodFill — 按规则漫水填充](demo/screenshots/_635_CvTool_FloodFill.jpg)
 
-**`_636_CvTool_GrabCut`** — GrabCut convergence。
+**`_636_CvTool_GrabCut`** — GrabCut 收敛性。
 
-![_636_CvTool_GrabCut — GrabCut convergence](demo/screenshots/_636_CvTool_GrabCut.jpg)
+![_636_CvTool_GrabCut — GrabCut 收敛性](demo/screenshots/_636_CvTool_GrabCut.jpg)
 
-**`_637_CvTool_Bilateral`** — Bilateral, knob by knob。
+**`_637_CvTool_Bilateral`** — 双边滤波参数逐项调校。
 
-![_637_CvTool_Bilateral — Bilateral, knob by knob](demo/screenshots/_637_CvTool_Bilateral.jpg)
+![_637_CvTool_Bilateral — 双边滤波参数逐项调校](demo/screenshots/_637_CvTool_Bilateral.jpg)
 
-**`_638_CvTool_HoughGrid`** — Hough accumulator resolution。
+**`_638_CvTool_HoughGrid`** — 霍夫累加器分辨率。
 
-![_638_CvTool_HoughGrid — Hough accumulator resolution](demo/screenshots/_638_CvTool_HoughGrid.jpg)
+![_638_CvTool_HoughGrid — 霍夫累加器分辨率](demo/screenshots/_638_CvTool_HoughGrid.jpg)
 
-**`_639_CvTool_CannyParams`** — Canny: aperture, hysteresis, L1 or L2。
+**`_639_CvTool_CannyParams`** — Canny：孔径、滞后阈值、L1 或 L2。
 
-![_639_CvTool_CannyParams — Canny: aperture, hysteresis, L1 or L2](demo/screenshots/_639_CvTool_CannyParams.jpg)
+![_639_CvTool_CannyParams — Canny：孔径、滞后阈值、L1 或 L2](demo/screenshots/_639_CvTool_CannyParams.jpg)
 
-**`_640_CvTool_KMeans`** — K-means quantization: how many levels?。
+**`_640_CvTool_KMeans`** — K 均值量化：分多少级？。
 
-![_640_CvTool_KMeans — K-means quantization: how many levels?](demo/screenshots/_640_CvTool_KMeans.jpg)
+![_640_CvTool_KMeans — K 均值量化：分多少级？](demo/screenshots/_640_CvTool_KMeans.jpg)
 
-**`_641_CvTool_Watershed`** — Watershed: markers decide the basins。
+**`_641_CvTool_Watershed`** — 分水岭：标记决定分水盆地。
 
-![_641_CvTool_Watershed — Watershed: markers decide the basins](demo/screenshots/_641_CvTool_Watershed.jpg)
+![_641_CvTool_Watershed — 分水岭：标记决定分水盆地](demo/screenshots/_641_CvTool_Watershed.jpg)
 
-**`_642_CvTool_HuMatch`** — Hu moments: rotate, scale, match。
+**`_642_CvTool_HuMatch`** — Hu 矩：旋转、缩放与匹配。
 
-![_642_CvTool_HuMatch — Hu moments: rotate, scale, match](demo/screenshots/_642_CvTool_HuMatch.jpg)
+![_642_CvTool_HuMatch — Hu 矩：旋转、缩放与匹配](demo/screenshots/_642_CvTool_HuMatch.jpg)
 
-**`_643_CvTool_Surf`** — SURF: threshold, octaves and invariance。
+**`_643_CvTool_Surf`** — SURF：阈值、组数与不变性。
 
-![_643_CvTool_Surf — SURF: threshold, octaves and invariance](demo/screenshots/_643_CvTool_Surf.jpg)
+![_643_CvTool_Surf — SURF：阈值、组数与不变性](demo/screenshots/_643_CvTool_Surf.jpg)
 
-**`_644_CvTool_Inpaint`** — Inpaint: radius, hole width and method。
+**`_644_CvTool_Inpaint`** — 图像修复：半径、孔宽与方法。
 
-![_644_CvTool_Inpaint — Inpaint: radius, hole width and method](demo/screenshots/_644_CvTool_Inpaint.jpg)
+![_644_CvTool_Inpaint — 图像修复：半径、孔宽与方法](demo/screenshots/_644_CvTool_Inpaint.jpg)
 
-**`_645_CvTool_QrRobust`** — QR: blur, scale, quiet zone, noise。
+**`_645_CvTool_QrRobust`** — 二维码：模糊、缩放、静区与噪声。
 
-![_645_CvTool_QrRobust — QR: blur, scale, quiet zone, noise](demo/screenshots/_645_CvTool_QrRobust.jpg)
+![_645_CvTool_QrRobust — 二维码：模糊、缩放、静区与噪声](demo/screenshots/_645_CvTool_QrRobust.jpg)
 
-**`_646_CvTool_BarcodeWalls`** — Barcode: module width, rows, blur, tilt。
+**`_646_CvTool_BarcodeWalls`** — 条码：模块宽度、行数、模糊与倾斜。
 
-![_646_CvTool_BarcodeWalls — Barcode: module width, rows, blur, tilt](demo/screenshots/_646_CvTool_BarcodeWalls.jpg)
+![_646_CvTool_BarcodeWalls — 条码：模块宽度、行数、模糊与倾斜](demo/screenshots/_646_CvTool_BarcodeWalls.jpg)
 
-**`_647_CvTool_HogGrid`** — HOG: cell, block stride, bins。
+**`_647_CvTool_HogGrid`** — HOG：单元格、块步长与方向区间数。
 
-![_647_CvTool_HogGrid — HOG: cell, block stride, bins](demo/screenshots/_647_CvTool_HogGrid.jpg)
+![_647_CvTool_HogGrid — HOG：单元格、块步长与方向区间数](demo/screenshots/_647_CvTool_HogGrid.jpg)
 
-**`_648_CvTool_FlowParams`** — Optical flow: window, levels, threshold。
+**`_648_CvTool_FlowParams`** — 光流：窗口、层数与阈值。
 
-![_648_CvTool_FlowParams — Optical flow: window, levels, threshold](demo/screenshots/_648_CvTool_FlowParams.jpg)
+![_648_CvTool_FlowParams — 光流：窗口、层数与阈值](demo/screenshots/_648_CvTool_FlowParams.jpg)
 
-**`_649_CvTool_ThresholdModes`** — Threshold: level, auto, polarity。
+**`_649_CvTool_ThresholdModes`** — 阈值：阈值、自动与极性。
 
-![_649_CvTool_ThresholdModes — Threshold: level, auto, polarity](demo/screenshots/_649_CvTool_ThresholdModes.jpg)
+![_649_CvTool_ThresholdModes — 阈值：阈值、自动与极性](demo/screenshots/_649_CvTool_ThresholdModes.jpg)
 
-**`_650_CvTool_MorphShapes`** — Morphology: shape, size, iteration。
+**`_650_CvTool_MorphShapes`** — 形态学：形状、尺寸与迭代次数。
 
-![_650_CvTool_MorphShapes — Morphology: shape, size, iteration](demo/screenshots/_650_CvTool_MorphShapes.jpg)
+![_650_CvTool_MorphShapes — 形态学：形状、尺寸与迭代次数](demo/screenshots/_650_CvTool_MorphShapes.jpg)
 
-**`_651_CvTool_ComponentLabels`** — Components: connectivity, area, stats。
+**`_651_CvTool_ComponentLabels`** — 连通域：连通性、面积与统计。
 
-![_651_CvTool_ComponentLabels — Components: connectivity, area, stats](demo/screenshots/_651_CvTool_ComponentLabels.jpg)
+![_651_CvTool_ComponentLabels — 连通域：连通性、面积与统计](demo/screenshots/_651_CvTool_ComponentLabels.jpg)
 
-**`_652_CvTool_HoughBins`** — Hough: rho step, theta step, votes。
+**`_652_CvTool_HoughBins`** — 霍夫变换：ρ 步长、θ 步长与票数。
 
-![_652_CvTool_HoughBins — Hough: rho step, theta step, votes](demo/screenshots/_652_CvTool_HoughBins.jpg)
+![_652_CvTool_HoughBins — 霍夫变换：ρ 步长、θ 步长与票数](demo/screenshots/_652_CvTool_HoughBins.jpg)
 
-**`_653_CvTool_ResizeMethods`** — Resize: nearest, linear, area, cubic。
+**`_653_CvTool_ResizeMethods`** — 缩放：最近邻、线性、区域与三次插值。
 
-![_653_CvTool_ResizeMethods — Resize: nearest, linear, area, cubic](demo/screenshots/_653_CvTool_ResizeMethods.jpg)
+![_653_CvTool_ResizeMethods — 缩放：最近邻、线性、区域与三次插值](demo/screenshots/_653_CvTool_ResizeMethods.jpg)
 
-**`_654_CvTool_BlurKernels`** — Blur: box, gaussian, median, bilateral。
+**`_654_CvTool_BlurKernels`** — 模糊：方框、高斯、中值与双边。
 
-![_654_CvTool_BlurKernels — Blur: box, gaussian, median, bilateral](demo/screenshots/_654_CvTool_BlurKernels.jpg)
+![_654_CvTool_BlurKernels — 模糊：方框、高斯、中值与双边](demo/screenshots/_654_CvTool_BlurKernels.jpg)
 
-**`_655_CvTool_RemapWarp`** — Remap vs warpAffine。
+**`_655_CvTool_RemapWarp`** — 重映射与仿射变换对比。
 
-![_655_CvTool_RemapWarp — Remap vs warpAffine](demo/screenshots/_655_CvTool_RemapWarp.jpg)
+![_655_CvTool_RemapWarp — 重映射与仿射变换对比](demo/screenshots/_655_CvTool_RemapWarp.jpg)
 
-**`_656_CvTool_DistanceFields`** — Distance: L1, L2 and chamfer。
+**`_656_CvTool_DistanceFields`** — 距离变换：L1、L2 与倒角距离。
 
-![_656_CvTool_DistanceFields — Distance: L1, L2 and chamfer](demo/screenshots/_656_CvTool_DistanceFields.jpg)
+![_656_CvTool_DistanceFields — 距离变换：L1、L2 与倒角距离](demo/screenshots/_656_CvTool_DistanceFields.jpg)
 
-**`_657_CvTool_ChannelPlanes`** — Channels: split, merge, alpha。
+**`_657_CvTool_ChannelPlanes`** — 通道：分离、合并与透明通道。
 
-![_657_CvTool_ChannelPlanes — Channels: split, merge, alpha](demo/screenshots/_657_CvTool_ChannelPlanes.jpg)
+![_657_CvTool_ChannelPlanes — 通道：分离、合并与透明通道](demo/screenshots/_657_CvTool_ChannelPlanes.jpg)
 
-**`_658_CvTool_AffineFit`** — Affine and perspective fit。
+**`_658_CvTool_AffineFit`** — 仿射与透视拟合。
 
-![_658_CvTool_AffineFit — Affine and perspective fit](demo/screenshots/_658_CvTool_AffineFit.jpg)
+![_658_CvTool_AffineFit — 仿射与透视拟合](demo/screenshots/_658_CvTool_AffineFit.jpg)
 
-**`_659_CvTool_FilterExtra`** — Separable, squared box, Gabor。
+**`_659_CvTool_FilterExtra`** — 可分离滤波、平方方框与 Gabor。
 
-![_659_CvTool_FilterExtra — Separable, squared box, Gabor](demo/screenshots/_659_CvTool_FilterExtra.jpg)
+![_659_CvTool_FilterExtra — 可分离滤波、平方方框与 Gabor](demo/screenshots/_659_CvTool_FilterExtra.jpg)
 
-**`_660_CvTool_PolarShift`** — Polar: rotation becomes a shift。
+**`_660_CvTool_PolarShift`** — 极坐标：旋转化为平移。
 
-![_660_CvTool_PolarShift — Polar: rotation becomes a shift](demo/screenshots/_660_CvTool_PolarShift.jpg)
+![_660_CvTool_PolarShift — 极坐标：旋转化为平移](demo/screenshots/_660_CvTool_PolarShift.jpg)
 
-**`_661_CvTool_Accumulators`** — Accumulate, reduce, sort。
+**`_661_CvTool_Accumulators`** — 累加、归约与排序。
 
-![_661_CvTool_Accumulators — Accumulate, reduce, sort](demo/screenshots/_661_CvTool_Accumulators.jpg)
+![_661_CvTool_Accumulators — 累加、归约与排序](demo/screenshots/_661_CvTool_Accumulators.jpg)
 
-**`_662_CvTool_ShapeMetric`** — MatchShapes: what it ignores。
+**`_662_CvTool_ShapeMetric`** — 形状匹配：它忽略了什么。
 
-![_662_CvTool_ShapeMetric — MatchShapes: what it ignores](demo/screenshots/_662_CvTool_ShapeMetric.jpg)
+![_662_CvTool_ShapeMetric — 形状匹配：它忽略了什么](demo/screenshots/_662_CvTool_ShapeMetric.jpg)
 
-**`_663_CvTool_GreyMorph`** — Grey morphology: the probe wins。
+**`_663_CvTool_GreyMorph`** — 灰度形态学：探针胜出。
 
-![_663_CvTool_GreyMorph — Grey morphology: the probe wins](demo/screenshots/_663_CvTool_GreyMorph.jpg)
+![_663_CvTool_GreyMorph — 灰度形态学：探针胜出](demo/screenshots/_663_CvTool_GreyMorph.jpg)
 
-**`_664_CvTool_ColorSpaces`** — Colour spaces: HSV, HLS, back。
+**`_664_CvTool_ColorSpaces`** — 色彩空间：HSV、HLS 与转回原空间。
 
-![_664_CvTool_ColorSpaces — Colour spaces: HSV, HLS, back](demo/screenshots/_664_CvTool_ColorSpaces.jpg)
+![_664_CvTool_ColorSpaces — 色彩空间：HSV、HLS 与转回原空间](demo/screenshots/_664_CvTool_ColorSpaces.jpg)
 
-**`_665_CvTool_PyramidRecon`** — Pyramids: what Laplacian puts back。
+**`_665_CvTool_PyramidRecon`** — 金字塔：拉普拉斯还原了什么。
 
-![_665_CvTool_PyramidRecon — Pyramids: what Laplacian puts back](demo/screenshots/_665_CvTool_PyramidRecon.jpg)
+![_665_CvTool_PyramidRecon — 金字塔：拉普拉斯还原了什么](demo/screenshots/_665_CvTool_PyramidRecon.jpg)
 
-**`_666_CvTool_MomentOrientation`** — Moments: which way the blob points。
+**`_666_CvTool_MomentOrientation`** — 矩：斑块朝向哪里。
 
-![_666_CvTool_MomentOrientation — Moments: which way the blob points](demo/screenshots/_666_CvTool_MomentOrientation.jpg)
+![_666_CvTool_MomentOrientation — 矩：斑块朝向哪里](demo/screenshots/_666_CvTool_MomentOrientation.jpg)
 
-**`_667_CvTool_TransformAlgebra`** — Affine algebra: order, pivot, inverse。
+**`_667_CvTool_TransformAlgebra`** — 仿射代数：顺序、基准点与逆变换。
 
-![_667_CvTool_TransformAlgebra — Affine algebra: order, pivot, inverse](demo/screenshots/_667_CvTool_TransformAlgebra.jpg)
+![_667_CvTool_TransformAlgebra — 仿射代数：顺序、基准点与逆变换](demo/screenshots/_667_CvTool_TransformAlgebra.jpg)
 
-**`_668_CvTool_StatsNorms`** — Statistics: norms, ties, 64 bit sums。
+**`_668_CvTool_StatsNorms`** — 统计：范数、并列与 64 位求和。
 
-![_668_CvTool_StatsNorms — Statistics: norms, ties, 64 bit sums](demo/screenshots/_668_CvTool_StatsNorms.jpg)
+![_668_CvTool_StatsNorms — 统计：范数、并列与 64 位求和](demo/screenshots/_668_CvTool_StatsNorms.jpg)
 
-**`_669_CvTool_NormalizeModes`** — Normalize: Alpha, Beta and four norms。
+**`_669_CvTool_NormalizeModes`** — 归一化：Alpha、Beta 与四种范数。
 
-![_669_CvTool_NormalizeModes — Normalize: Alpha, Beta and four norms](demo/screenshots/_669_CvTool_NormalizeModes.jpg)
+![_669_CvTool_NormalizeModes — 归一化：Alpha、Beta 与四种范数](demo/screenshots/_669_CvTool_NormalizeModes.jpg)
 
-**`_670_CvTool_BlobFilters`** — Blobs: threshold, area, circularity。
+**`_670_CvTool_BlobFilters`** — 斑点：阈值、面积与圆度。
 
-![_670_CvTool_BlobFilters — Blobs: threshold, area, circularity](demo/screenshots/_670_CvTool_BlobFilters.jpg)
+![_670_CvTool_BlobFilters — 斑点：阈值、面积与圆度](demo/screenshots/_670_CvTool_BlobFilters.jpg)
 
-**`_671_CvTool_MserScale`** — MSER: delta, variation, both polarities。
+**`_671_CvTool_MserScale`** — MSER：delta、变化量与双极性。
 
-![_671_CvTool_MserScale — MSER: delta, variation, both polarities](demo/screenshots/_671_CvTool_MserScale.jpg)
+![_671_CvTool_MserScale — MSER：delta、变化量与双极性](demo/screenshots/_671_CvTool_MserScale.jpg)
 
-**`_672_CvTool_TemplateAlgebra`** — Template match: six methods, one peak。
+**`_672_CvTool_TemplateAlgebra`** — 模板匹配：六种方法，一个峰值。
 
-![_672_CvTool_TemplateAlgebra — Template match: six methods, one peak](demo/screenshots/_672_CvTool_TemplateAlgebra.jpg)
+![_672_CvTool_TemplateAlgebra — 模板匹配：六种方法，一个峰值](demo/screenshots/_672_CvTool_TemplateAlgebra.jpg)
 
-**`_673_CvTool_SvdRank`** — PCA and SVD: rank, energy, conditioning。
+**`_673_CvTool_SvdRank`** — PCA 与 SVD：秩、能量与条件数。
 
-![_673_CvTool_SvdRank — PCA and SVD: rank, energy, conditioning](demo/screenshots/_673_CvTool_SvdRank.jpg)
+![_673_CvTool_SvdRank — PCA 与 SVD：秩、能量与条件数](demo/screenshots/_673_CvTool_SvdRank.jpg)
 
-**`_674_CvTool_HomographyFit`** — Homography: four points, outliers, degenerate sets。
+**`_674_CvTool_HomographyFit`** — 单应估计：四点、外点与退化情形。
 
-![_674_CvTool_HomographyFit — Homography: four points, outliers, degenerate sets](demo/screenshots/_674_CvTool_HomographyFit.jpg)
+![_674_CvTool_HomographyFit — 单应估计：四点、外点与退化情形](demo/screenshots/_674_CvTool_HomographyFit.jpg)
 
-**`_675_CvTool_CameraModel`** — Camera model: Rodrigues, project, undistort。
+**`_675_CvTool_CameraModel`** — 相机模型：罗德里格斯、投影与去畸变。
 
-![_675_CvTool_CameraModel — Camera model: Rodrigues, project, undistort](demo/screenshots/_675_CvTool_CameraModel.jpg)
+![_675_CvTool_CameraModel — 相机模型：罗德里格斯、投影与去畸变](demo/screenshots/_675_CvTool_CameraModel.jpg)
 
-**`_676_CvTool_SiftScale`** — SIFT: scale, orientation, descriptor。
+**`_676_CvTool_SiftScale`** — SIFT：尺度、方向与描述子。
 
-![_676_CvTool_SiftScale — SIFT: scale, orientation, descriptor](demo/screenshots/_676_CvTool_SiftScale.jpg)
+![_676_CvTool_SiftScale — SIFT：尺度、方向与描述子](demo/screenshots/_676_CvTool_SiftScale.jpg)
 
-**`_677_CvTool_FastArc`** — FAST: the arc, the gate, the suppression。
+**`_677_CvTool_FastArc`** — FAST：圆弧、门限与非极大抑制。
 
-![_677_CvTool_FastArc — FAST: the arc, the gate, the suppression](demo/screenshots/_677_CvTool_FastArc.jpg)
+![_677_CvTool_FastArc — FAST：圆弧、门限与非极大抑制](demo/screenshots/_677_CvTool_FastArc.jpg)
 
-**`_678_CvTool_FlipAxis`** — Flip and transpose: mirrors, axes, handedness。
+**`_678_CvTool_FlipAxis`** — 翻转与转置：镜像、坐标轴与手性。
 
-![_678_CvTool_FlipAxis — Flip and transpose: mirrors, axes, handedness](demo/screenshots/_678_CvTool_FlipAxis.jpg)
+![_678_CvTool_FlipAxis — 翻转与转置：镜像、坐标轴与手性](demo/screenshots/_678_CvTool_FlipAxis.jpg)
 
 ---
 
