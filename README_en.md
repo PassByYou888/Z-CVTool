@@ -1,10 +1,14 @@
 # Z-CVTool
 
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capability/cvtool.html](https://zpascal.net/capability/cvtool.html) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/Z-CVTool/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 > **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
 
 **A standalone image-processing and computer-vision toolbox in pure Object Pascal (Delphi / Free Pascal): 60 `Z.MemoryRaster.CVTOOL.*` units cover filtering, morphology, edges, thresholding, corners, feature detectors, template matching, Hough transforms, contours and connected components, segmentation, geometric transforms, optical flow, QR codes and EAN-13 barcodes. It depends only on the raster and render engines, and ships 78 runnable Lazarus lab benches with a screenshot for each.**
 
-[简体中文](README.md) · English
+[Chinese](README.md) · English
 
 ---
 
@@ -129,7 +133,7 @@ GNU General Public License v3.0; see [`LICENSE`](LICENSE). Third-party licences:
 
 ## Related projects: the Z audio/video technology family
 
-These repositories belong to the same Object Pascal family by 老张 (PassByYou888). They have **no mandatory code dependency** on each other and can be used separately, but they form one technology stack; this repository is its image-processing and computer-vision branch.
+These repositories belong to the same Object Pascal family by Lao Zhang (PassByYou888). They have **no mandatory code dependency** on each other and can be used separately, but they form one technology stack; this repository is its image-processing and computer-vision branch.
 
 - Raster and render foundation: [Z-Raster](https://github.com/PassByYou888/Z-Raster) — raster container, in-memory image codecs, AGG rasterisation and the 2D drawing engine; `dep/raster/` and `dep/render/` here come from this layer.
 - Audio/video application framework (upper layer, gathers the codec libraries): [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit).
@@ -498,4 +502,4 @@ All 78 images below were produced by running each bench with `--selftest` on Win
 
 ## About the author
 
-老张 (PassByYou888), author of the Z family of open-source Pascal libraries. GitHub: <https://github.com/PassByYou888>.
+Lao Zhang (PassByYou888), author of the Z family of open-source Pascal libraries. GitHub: <https://github.com/PassByYou888>.
